@@ -181,10 +181,8 @@ if ($remoteUrl -match "github\.com[:/](?<owner>[^/]+)/(?<repo>[^/]+?)(\.git)?$")
 if ($pagesUrl) {
     Write-Host "  线上地址   $pagesUrl" -ForegroundColor White
     Write-Note "GitHub Actions 大约 40 秒后构建完成，稍等一下刷新。"
+    Write-Note "首次运行会自动启用 Pages，无需手动设置。"
 }
 else {
     Write-Note "远程地址不是 GitHub，跳过线上地址推算。"
 }
-
-Write-Note ""
-Write-Note "首次发布还需要一次性操作：仓库 Settings → Pages → Source 选「GitHub Actions」。"

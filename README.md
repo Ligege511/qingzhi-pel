@@ -126,8 +126,9 @@
    ```
 
 3. 首次推送会弹出浏览器，登录 GitHub 授权即可（凭据由 Git Credential Manager 保存）；
-4. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**；
-5. 等约 40 秒，访问 `https://ligege511.github.io/qingzhi-pel/`。
+4. 等约 40 秒，访问 `https://ligege511.github.io/qingzhi-pel/`。
+
+> Pages 由工作流里的 `configure-pages` + `enablement: true` **自动启用**，不需要去 Settings 里手动开。
 
 > 提交身份目前设为 `Ligege511 <Ligege511@users.noreply.github.com>`。想让它和你的 GitHub 账号关联，去 Settings → Emails 复制你专属的 noreply 地址，然后
 > `git config --global user.email "那个地址"`。

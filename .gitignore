@@ -7,3 +7,8 @@ assets/fonts/.charset
 # 系统文件
 Thumbs.db
 desktop.ini
+debug.log
+
+# Python
+__pycache__/
+*.pyc

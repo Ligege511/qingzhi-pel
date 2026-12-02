@@ -124,7 +124,6 @@
    ```powershell
    .\publish.ps1 "首次发布"
    ```
-
 3. 首次推送会弹出浏览器，登录 GitHub 授权即可（凭据由 Git Credential Manager 保存）；
 4. 等约 40 秒，访问 `https://ligege511.github.io/qingzhi-pel/`。
 
@@ -148,10 +147,10 @@
 
 ### 其他托管
 
-| 方式                                | 做法                                                    |
-| ----------------------------------- | ------------------------------------------------------- |
+| 方式                                | 做法                                                             |
+| ----------------------------------- | ---------------------------------------------------------------- |
 | Vercel / Netlify / Cloudflare Pages | 把 `index.html` + `assets/` + `data/` 拖进去，无需构建命令 |
-| 国内访问                            | GitHub Pages 较慢时可换 Gitee Pages 或自有服务器         |
+| 国内访问                            | GitHub Pages 较慢时可换 Gitee Pages 或自有服务器                 |
 
 `index.html` 是纯静态的，任何静态托管都能直接用。构建时只发布 `index.html`、`assets/`、`data/records.js`、`data/player.json`，`tools/` 和 CSV 不会暴露到线上。
 
@@ -165,9 +164,29 @@
 
 这样：**录入在云端表格，展示在静态站，数据在 Git 里留版本**。
 
+## 分享给别人
+
+站点是公开的，**直接把链接发出去就行**，对方点开即可浏览，无需登录、无需安装任何东西：
+
+```
+https://ligege511.github.io/qingzhi-pel/
+```
+
+还可以分享**带筛选状态的链接**（复制浏览器地址栏即可，改动筛选和搜索时地址会自动更新）：
+
+| 想要的视图 | 链接 |
+| --- | --- |
+| 只看赛事 | `…/qingzhi-pel/#?type=赛事` |
+| 只看抖音直播 | `…/qingzhi-pel/#?type=直播&platform=抖音` |
+| 「赛事」视图 | `…/qingzhi-pel/#?view=results` |
+| 搜索关键词 | `…/qingzhi-pel/#?q=总决赛` |
+
+分享到微信 / QQ / 微博时会自动带出标题、简介和缩略图（`assets/og.png`）。
+**注意**：微信有缓存，改动分享信息后旧链接可能仍显示旧卡片，加个 `?v=2` 之类的参数即可刷新。
+
 ## 小技巧
 
-- 按 `/` 聚焦搜索框；搜索会匹配标题、摘要、标签、平台。
+- 按 `/` 聚焦搜索框；搜索会匹配标题、平台、赛事名。
 - 年份按钮可直接跳到对应年份区块。
-- 记录带 `id` 时可用 `index.html#<id>` 分享单条记录。
 - 想新增类型：在 `assets/app.js` 的 `TYPE_ORDER` 里加词、在 `style.css` 里加配色类，并在 `tools/csv_to_records.py` 的 `TYPES` 里同步。
+- 改了选手名或简介后，运行 `python tools/make_og.py` 重新生成分享图（需要 `pip install fonttools brotli Pillow`）。

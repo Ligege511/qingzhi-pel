@@ -91,14 +91,20 @@ def main() -> int:
             problems.append(f"出现阴影: {audit['shadows']}")
 
         # 前端色值只应来自设计色板
+        # 纯中性单色：只允许灰阶，任何有色彩倾向的值都应报出
         palette = {
-            "rgb(61, 61, 61)", "rgb(245, 245, 247)", "rgb(168, 146, 121)",
-            "rgb(90, 122, 107)", "rgb(123, 160, 184)", "rgb(201, 168, 140)",
-            "rgb(125, 104, 81)", "rgb(76, 104, 89)",
+            "rgb(29, 29, 31)", "rgb(61, 61, 61)", "rgb(110, 110, 115)",
+            "rgb(134, 134, 139)", "rgb(245, 245, 247)", "rgb(255, 255, 255)",
         }
         extra = {c for c in audit["colors"] if c not in palette}
         if extra:
             problems.append(f"出现色板外文字色: {sorted(extra)}")
+
+        # 断言真的是中性色：R/G/B 三分量极差 <= 8
+        for c in audit["colors"]:
+            nums = [int(v) for v in re.findall(r"\d+", c)[:3]]
+            if nums and max(nums) - min(nums) > 8:
+                problems.append(f"非中性色（通道极差 {max(nums) - min(nums)}）: {c}")
 
         browser.close()
 

@@ -19,9 +19,9 @@ FONT_DIR = ROOT / "assets" / "fonts"
 OUT = ROOT / "assets" / "og.png"
 
 W, H = 1200, 630
-INK = (61, 61, 61)          # --color-charcoal
-WOOD = (125, 104, 81)       # --color-wood-ink（AA 安全版木色）
-MOSS = (90, 122, 107)       # --color-moss
+INK = (29, 29, 31)          # --color-ink
+BODY = (61, 61, 61)         # --color-body
+MUTED = (110, 110, 115)     # --color-muted
 HAIRLINE = (225, 225, 227)  # rgba(0,0,0,.16) 叠在浅灰画布上的实色近似
 BG = (245, 245, 247)        # --color-canvas
 PAD = 96
@@ -75,21 +75,21 @@ def main() -> int:
         noto400s = load_font("noto-sans-sc-400.woff2", 28, tmp)
         inter300 = load_font("inter-300.woff2", 26, tmp)
 
-        # 顶部：苔绿短线 + 标签
-        draw.rectangle([PAD, PAD, PAD + 40, PAD + 2], fill=MOSS)
-        tracked(draw, (PAD, PAD + 24), "PEL 选手档案", noto300b, WOOD, 3)
+        # 顶部：细横线 + 标签
+        draw.rectangle([PAD, PAD, PAD + 40, PAD + 2], fill=INK)
+        tracked(draw, (PAD, PAD + 24), "PEL 选手档案", noto300b, MUTED, 3)
 
-        # 姓名（display 34px 风格 → 大字仍用 300 字重）
+        # 姓名
         draw.text((PAD - 4, NAME_Y), name, font=noto300, fill=INK)
 
         # 战队 · 位置
         meta = " · ".join(p for p in (team, role) if p)
         if meta:
-            draw.text((PAD, META_Y), meta, font=noto400, fill=INK)
+            draw.text((PAD, META_Y), meta, font=noto400, fill=BODY)
 
         # 简介
         if bio:
-            draw.text((PAD, BIO_Y), bio, font=noto400s, fill=WOOD)
+            draw.text((PAD, BIO_Y), bio, font=noto400s, fill=MUTED)
 
         # 底部发丝线 + 域名
         draw.rectangle([PAD, RULE_Y, W - PAD, RULE_Y + 1], fill=HAIRLINE)
@@ -97,13 +97,13 @@ def main() -> int:
             (PAD, FOOT_Y),
             "ligege511.github.io/qingzhi-pel",
             font=inter300,
-            fill=WOOD,
+            fill=MUTED,
         )
 
         # 右下角：三类内容来源
         tags = "赛事   直播   社媒"
         tw = draw.textlength(tags, font=noto400s)
-        draw.text((W - PAD - tw, FOOT_Y + 2), tags, font=noto400s, fill=WOOD)
+        draw.text((W - PAD - tw, FOOT_Y + 2), tags, font=noto400s, fill=MUTED)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)

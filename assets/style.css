@@ -1,20 +1,17 @@
 /* =========================================================
-   北欧极简风（Hygge Minimal）
-   暖灰白画布 · 炭灰 · 木色 · 苔绿 · 细线 · 极慢过渡
+   北欧极简风（Hygge Minimal）· 纯中性单色
+   浅灰画布 · 中性灰阶 · 发丝线 · 极慢过渡
    字重仅 200 / 300 / 400　圆角 2px　过渡 700ms ease-in-out　无阴影
+   全站无彩色：层次只由明度与留白承担
    ========================================================= */
 :root {
-  /* —— 色板 —— */
-  --color-charcoal: #3d3d3d;
-  --color-canvas: #f5f5f7;
-  --color-wood: #a89279;
-  --color-moss: #5a7a6b;
-  --color-grey-blue: #7ba0b8;
-  --color-sand: #c9a88c;
-
-  /* 文字专用加深版：木色 2.6:1、苔绿 4.2:1 都达不到 AA，改为 4.67 / 5.40 */
-  --color-wood-ink: #7d6851;
-  --color-moss-ink: #4c6859;
+  /* —— 色板：纯中性灰阶（单色，无任何色相偏移）—— */
+  --color-ink: #1d1d1f;      /* 标题、激活态、交互焦点 */
+  --color-body: #3d3d3d;     /* 正文与条目标题 */
+  --color-muted: #6e6e73;    /* 次级文字、标签、元信息（对画布 4.66:1） */
+  --color-faint: #86868b;    /* 仅装饰：编号等，不用于成句文字 */
+  --color-canvas: #f5f5f7;   /* 页面画布 */
+  --color-card: #ffffff;     /* 卡片 */
 
   /* —— 字体 —— */
   --font-sans: Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
@@ -48,10 +45,9 @@
 
   /* —— 圆角与表面 —— */
   --radius: 2px;
-  --surface-canvas: #f5f5f7;
-  --surface-soft-white: rgba(255, 255, 255, 0.92);
-  /* 中性描线：原沙色线在冷灰底上会发浑，改用纯黑透明度，
-     取值复刻原设计的淡度（对比 1.14 / 1.22 / 1.45） */
+  --surface-canvas: var(--color-canvas);
+  --surface-card: var(--color-card);
+  /* 纯黑透明度的发丝线，取值复刻原设计的淡度（对比 1.14 / 1.22 / 1.45） */
   --line-30: rgba(0, 0, 0, 0.06);
   --line-40: rgba(0, 0, 0, 0.09);
   --line-80: rgba(0, 0, 0, 0.16);
@@ -72,7 +68,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--surface-canvas);
-  color: var(--color-charcoal);
+  color: var(--color-body);
   font-family: var(--font-sans);
   font-size: var(--text-body);
   font-weight: var(--fw-light);
@@ -88,7 +84,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 
 :focus-visible {
-  outline: 2px solid var(--color-moss);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
 
@@ -98,7 +94,7 @@ button { font: inherit; color: inherit; }
   top: var(--spacing-16);
   z-index: 10;
   padding: var(--spacing-8) var(--spacing-16);
-  background: var(--color-charcoal);
+  background: var(--color-ink);
   color: var(--color-canvas);
   border-radius: var(--radius);
   font-size: var(--text-body);
@@ -137,7 +133,7 @@ button { font: inherit; color: inherit; }
   font-weight: var(--fw-regular);
   line-height: 1.5;
   letter-spacing: 0.12em;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
 }
 
 /* ---------- 头部 ---------- */
@@ -176,8 +172,8 @@ button { font: inherit; color: inherit; }
   font-size: var(--text-body);
   font-weight: var(--fw-light);
   letter-spacing: 0;
-  color: var(--color-wood-ink);
-  background: var(--surface-soft-white);
+  color: var(--color-muted);
+  background: var(--surface-card);
   background-size: cover;
   background-position: center;
 }
@@ -203,7 +199,7 @@ button { font: inherit; color: inherit; }
   padding: var(--spacing-8) 0;
   border: 0;
   background: none;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   font-size: var(--text-body);
   font-weight: var(--fw-light);
   letter-spacing: 0.06em;
@@ -222,9 +218,9 @@ button { font: inherit; color: inherit; }
   transition: background-color var(--t) var(--ease);
 }
 
-.view-switch button:hover { color: var(--color-charcoal); }
-.view-switch button[aria-selected="true"] { color: var(--color-charcoal); }
-.view-switch button[aria-selected="true"]::after { background: var(--color-moss); }
+.view-switch button:hover { color: var(--color-ink); }
+.view-switch button[aria-selected="true"] { color: var(--color-ink); }
+.view-switch button[aria-selected="true"]::after { background: var(--color-ink); }
 
 /* ---------- 主视觉 ---------- */
 
@@ -242,12 +238,13 @@ h1 {
   font-weight: var(--fw-extralight);
   line-height: 1.1;
   letter-spacing: 0.01em;
+  color: var(--color-ink);
 }
 
 .hero-meta {
   margin-top: var(--spacing-8);
   font-size: var(--text-body);
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   letter-spacing: 0.06em;
 }
 
@@ -255,7 +252,7 @@ h1 {
   margin-top: var(--spacing-24);
   font-size: var(--text-body);
   line-height: 1.8;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   max-width: 34em;
 }
 
@@ -275,7 +272,7 @@ h1 {
   font-size: var(--text-subheading);
   font-weight: var(--fw-light);
   letter-spacing: 0;
-  color: var(--color-charcoal);
+  color: var(--color-body);
   white-space: nowrap;
   font-variant-numeric: tabular-nums lining-nums;
 }
@@ -302,13 +299,13 @@ h1 {
   transition: border-color var(--t) var(--ease);
 }
 
-.search:focus-within { border-bottom-color: var(--color-moss); }
+.search:focus-within { border-bottom-color: var(--color-ink); }
 
 .search svg {
   width: 16px;
   height: 16px;
   flex: none;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   stroke-width: 1.5;
 }
 
@@ -319,12 +316,12 @@ h1 {
   border: 0;
   outline: 0;
   background: none;
-  color: var(--color-charcoal);
+  color: var(--color-body);
   font: inherit;
   font-size: var(--text-body);
 }
 
-.search input::placeholder { color: var(--color-wood-ink); opacity: 0.7; }
+.search input::placeholder { color: var(--color-muted); opacity: 0.7; }
 
 .search kbd {
   flex: none;
@@ -332,7 +329,7 @@ h1 {
   padding: 0 4px;
   border: 1px solid var(--line-40);
   border-radius: var(--radius);
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   font: inherit;
   font-size: var(--text-label);
   line-height: 16px;
@@ -371,7 +368,7 @@ h1 {
   padding: 2px 0;
   border: 0;
   background: none;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   font-size: var(--text-body);
   font-weight: var(--fw-light);
   cursor: pointer;
@@ -403,9 +400,9 @@ h1 {
   transition: background-color var(--t) var(--ease);
 }
 
-.chip:hover { color: var(--color-charcoal); }
-.chip[aria-pressed="true"] { color: var(--color-charcoal); }
-.chip[aria-pressed="true"]::after { background: var(--color-moss); }
+.chip:hover { color: var(--color-ink); }
+.chip[aria-pressed="true"] { color: var(--color-ink); }
+.chip[aria-pressed="true"]::after { background: var(--color-ink); }
 
 /* ---------- 内容区 ---------- */
 
@@ -437,18 +434,18 @@ h1 {
   padding: 2px 0;
   border: 0;
   background: none;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   font-size: var(--text-body);
   font-weight: var(--fw-light);
   cursor: pointer;
   transition: color var(--t) var(--ease);
 }
 
-.year-n { color: var(--color-wood-ink); font-size: var(--text-label); }
+.year-n { color: var(--color-muted); font-size: var(--text-label); }
 
-.year-nav button:hover { color: var(--color-moss-ink); }
-.year-nav button[aria-current="true"] { color: var(--color-charcoal); }
-.year-nav button[aria-current="true"] .year-n { color: var(--color-moss-ink); }
+.year-nav button:hover { color: var(--color-ink); }
+.year-nav button[aria-current="true"] { color: var(--color-ink); }
+.year-nav button[aria-current="true"] .year-n { color: var(--color-muted); }
 
 /* ---------- 时间线 ---------- */
 
@@ -468,6 +465,7 @@ h1 {
   font-weight: var(--fw-light);
   letter-spacing: 0.02em;
   line-height: 1.3;
+  color: var(--color-body);
 }
 
 .entries { display: grid; }
@@ -490,16 +488,17 @@ h1 {
   font-weight: var(--fw-light);
   line-height: 1.8;
   letter-spacing: 0.01em;
+  color: var(--color-body);
   overflow-wrap: anywhere;
   transition: color var(--t) var(--ease);
 }
 
-.entry:hover .entry-title { color: var(--color-moss-ink); }
+.entry:hover .entry-title { color: var(--color-ink); }
 
 .entry-meta {
   margin-top: var(--spacing-8);
   font-size: var(--text-body);
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   overflow-wrap: anywhere;
 }
 
@@ -518,7 +517,7 @@ h1 {
   padding-bottom: 1px;
   font-size: var(--text-body);
   font-weight: var(--fw-light);
-  color: var(--color-moss-ink);
+  color: var(--color-ink);
   border-bottom: 1px solid var(--line-40);
   transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
 }
@@ -535,13 +534,13 @@ h1 {
 }
 
 .link-out:hover {
-  color: var(--color-charcoal);
-  border-bottom-color: var(--color-moss);
+  color: var(--color-body);
+  border-bottom-color: var(--color-ink);
 }
 
 .link-out svg { width: 12px; height: 12px; flex: none; stroke-width: 1.5; }
 
-.no-link { font-size: var(--text-body); color: var(--color-wood-ink); }
+.no-link { font-size: var(--text-body); color: var(--color-muted); }
 
 /* 赛事视图只保留搜索，类型/平台/年份不适用 */
 body[data-view="results"] .filter-lines,
@@ -552,7 +551,7 @@ body[data-view="results"] .year-nav { display: none; }
 .results { display: grid; gap: var(--spacing-40); }
 
 .event {
-  background: var(--surface-soft-white);
+  background: var(--surface-card);
   border: 1px solid var(--line-30);
   border-radius: var(--radius);
   padding: var(--card-padding);
@@ -579,11 +578,12 @@ body[data-view="results"] .year-nav { display: none; }
   font-weight: var(--fw-light);
   letter-spacing: 0.02em;
   line-height: 1.3;
+  color: var(--color-body);
   overflow-wrap: anywhere;
   transition: color var(--t) var(--ease);
 }
 
-.event:hover .event-name { color: var(--color-moss-ink); }
+.event:hover .event-name { color: var(--color-ink); }
 
 .stage {
   display: grid;
@@ -601,12 +601,13 @@ body[data-view="results"] .year-nav { display: none; }
   font-size: var(--text-body-lg);
   font-weight: var(--fw-light);
   line-height: 1.8;
+  color: var(--color-body);
   overflow-wrap: anywhere;
   max-width: 34em;
   transition: color var(--t) var(--ease);
 }
 
-.stage:hover .stage-title { color: var(--color-moss-ink); }
+.stage:hover .stage-title { color: var(--color-ink); }
 
 .stage-links {
   display: flex;
@@ -632,19 +633,19 @@ body[data-view="results"] .year-nav { display: none; }
   padding: 2px 0;
   border: 0;
   background: none;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   font-size: var(--text-body);
   font-weight: var(--fw-light);
   cursor: pointer;
   transition: color var(--t) var(--ease);
 }
 
-.event-index button:hover { color: var(--color-moss-ink); }
+.event-index button:hover { color: var(--color-ink); }
 
 /* ---------- 搜索命中 ---------- */
 
 mark {
-  background: rgba(90, 122, 107, 0.16);
+  background: rgba(0, 0, 0, 0.07);
   color: inherit;
   font-weight: inherit;
   border-radius: 1px;
@@ -655,7 +656,7 @@ mark {
 .empty {
   padding: var(--spacing-40) 0 0;
   border-top: 1px solid var(--line-30);
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   font-size: var(--text-body);
   max-width: 34em;
 }
@@ -679,7 +680,7 @@ mark {
   font-size: var(--text-label);
   font-weight: var(--fw-light);
   letter-spacing: 0.04em;
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   max-width: none;
 }
 
@@ -700,7 +701,7 @@ mark {
   border: 1px solid var(--line-40);
   border-radius: var(--radius);
   background: var(--surface-canvas);
-  color: var(--color-wood-ink);
+  color: var(--color-muted);
   cursor: pointer;
   transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
 }
@@ -708,7 +709,7 @@ mark {
 .to-top svg { width: 16px; height: 16px; stroke-width: 1.5; }
 
 .to-top:hover {
-  color: var(--color-moss-ink);
+  color: var(--color-body);
   border-color: var(--line-80);
 }
 

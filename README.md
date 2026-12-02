@@ -19,7 +19,7 @@
 │  ├─ app.js               渲染、筛选、搜索、URL 状态
 │  ├─ og.png               社交分享图（1200×630，勿手改）
 │  ├─ fonts.css            由脚本生成的 @font-face（勿手改）
-│  └─ fonts/               自托管 woff2 子集（6 个，约 162 KB）
+│  └─ fonts/               自托管 woff2 子集（6 个，随记录字数增长）
 │
 ├─ data/
 │  ├─ player.json          选手信息（页头显示）
@@ -29,6 +29,7 @@
 ├─ tools/
 │  ├─ 【数据管线】
 │  ├─ csv_to_records.py    CSV → records.js，校验 + 顺带重建字体
+│  ├─ weibo_import.py      按微博 UID 批量抓取，追加进 records.csv
 │  ├─ build_fonts.py       字体子集化到页面实际用到的字符（3 字重 × 2 家族）
 │  ├─ make_og.py           生成社交分享图
 │  ├─ stamp_assets.py      部署前给资源引用加内容指纹（CI 调用）
@@ -108,7 +109,7 @@
 
 ### 字体自托管
 
-`tools/build_fonts.py` 会把 Inter 与 Noto Sans SC 子集化到「页面实际出现的字符」，产出 6 个 woff2（3 字重 × 2 家族，约 162 KB）与 `assets/fonts.css`。
+`tools/build_fonts.py` 会把 Inter 与 Noto Sans SC 子集化到「页面实际出现的字符」，产出 6 个 woff2（3 字重 × 2 家族）与 `assets/fonts.css`。记录越多、用到的汉字越多，体积越大（652 条记录时约 580 KB）。
 
 - `python tools/csv_to_records.py` 末尾会自动调用它，**新增记录后不需要单独操作**
 - 若新增了生僻字而字体尚未重建，浏览器会回退到系统 CJK 字体（`PingFang SC` / `Microsoft YaHei`），不会显示方块
@@ -193,6 +194,61 @@ fonts/inter-200.woff2?v=5418946f
 `summary` 摘要、`result` 成绩文字、`event_rank` 赛事名次（冠军徽章）、`tags` 标签、`importance` 重要度（里程碑高亮）、`thumbnail` 缩略图。
 
 `data/player.json` 里改选手名、战队、位置、简介和头像（`avatar` 填图片 URL，留空则用名字首字）。
+
+## 批量导入微博（按 UID）
+
+微博对裸 HTTP 请求返回 432，且**第 2 页起只对登录用户开放**。所以脚本用 Playwright 驱动真实 Chromium，并需要一次登录。
+
+### 推荐：扫码登录（一次即可）
+
+```powershell
+$env:PYTHONIOENCODING = "utf-8"
+
+# 1. 弹出浏览器 → 扫码登录 → 自动继续抓取
+python tools/weibo_import.py --uid 7476539366 --login
+
+# 2. 之后就是增量更新，登录态已保存在 .weibo_profile/
+python tools/weibo_import.py --uid 7476539366 --dry-run   # 先看会写什么
+python tools/weibo_import.py --uid 7476539366             # 写入 data/records.csv
+
+# 3. 照常发布
+.\publish.ps1 "补充微博历史"
+```
+
+登录态存在 `.weibo_profile/`（浏览器配置目录，已 gitignore），登录成功后同时把 Cookie 备份到 `.weibo_cookie`。
+登录过期时脚本会提示，重新跑一次 `--login` 即可。
+
+### 备选：手动提供 Cookie
+
+```powershell
+$env:WEIBO_COOKIE = "SUB=...; _T_WM=...; XSRF-TOKEN=..."
+#   或写进项目根目录 .weibo_cookie（已 gitignore）
+#   或 --cookie "..."
+```
+
+Cookie 必须是**登录后**的（`https://m.weibo.cn/api/config` 里 `login` 为 `true`），访客 Cookie 只能拿到第 1 页。
+
+| 参数 | 作用 |
+| --- | --- |
+| `--uid` | 必填，纯数字 UID |
+| `--login [秒]` | 弹出浏览器扫码登录，默认最多等 300 秒 |
+| `--since` / `--until` | 按日期截取 |
+| `--limit` / `--max-pages` | 限制新增条数 / 翻页数 |
+| `--default-type` | 强制 `type`，默认按正文自动判断（含「直播回放」「直播间」→ 直播） |
+| `--refresh` | 忽略缓存全量重抓 |
+| `--headed` | 抓取时也显示浏览器窗口 |
+| `--csv` | 写入其他 CSV（默认 `data/records.csv`） |
+
+行为说明：
+
+- 以 `wb-<mid>` 作为 `id`、微博 URL 作为去重键，**重复运行不会产生重复行**；
+- 占位用的 `SAMPLE-xxx` 行若与抓到的微博是同一篇，会被真实数据就地覆盖；
+- 抓取结果缓存在 `.weibo_cache/<uid>.jsonl`，之后的运行只补新微博；
+- 正文压成一行、截断到 60 字作为 `title`，纯图片/视频微博记为 `[图片微博] / [视频微博] + 日期`；
+- 转发微博把原微博写进 `links`（`原微博::…`），视频微博附 `原视频::…`；
+- 只能拿到公开微博；约 10 条/页，页间随机停 1.2–3 秒。
+
+依赖：`pip install playwright` + `python -m playwright install chromium`（项目自检脚本也用）。
 
 ## 本地预览
 

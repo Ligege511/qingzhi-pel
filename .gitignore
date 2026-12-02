@@ -15,3 +15,8 @@ __pycache__/
 
 # 自检脚本截图
 tools/_shots/
+
+# 微博抓取缓存与登录 Cookie（含凭据，务必不要提交）
+.weibo_cache/
+.weibo_cookie
+.weibo_profile/

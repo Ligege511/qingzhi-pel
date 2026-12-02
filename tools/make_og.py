@@ -22,8 +22,8 @@ W, H = 1200, 630
 INK = (61, 61, 61)          # --color-charcoal
 WOOD = (125, 104, 81)       # --color-wood-ink（AA 安全版木色）
 MOSS = (90, 122, 107)       # --color-moss
-HAIRLINE = (220, 213, 205)  # rgba(212,205,197,.8) 叠在暖白上的实色近似
-BG = (245, 240, 235)        # --color-warm-white
+HAIRLINE = (225, 225, 227)  # rgba(0,0,0,.16) 叠在浅灰画布上的实色近似
+BG = (245, 245, 247)        # --color-canvas
 PAD = 96
 
 # 纵向节奏（8pt 体系）

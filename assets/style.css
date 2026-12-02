@@ -6,7 +6,7 @@
 :root {
   /* —— 色板 —— */
   --color-charcoal: #3d3d3d;
-  --color-warm-white: #f5f0eb;
+  --color-canvas: #f5f5f7;
   --color-wood: #a89279;
   --color-moss: #5a7a6b;
   --color-grey-blue: #7ba0b8;
@@ -48,11 +48,13 @@
 
   /* —— 圆角与表面 —— */
   --radius: 2px;
-  --surface-warm-white: #f5f0eb;
-  --surface-soft-white: rgba(255, 255, 255, 0.6);
-  --line-30: rgba(212, 205, 197, 0.3);
-  --line-40: rgba(212, 205, 197, 0.4);
-  --line-80: rgba(212, 205, 197, 0.8);
+  --surface-canvas: #f5f5f7;
+  --surface-soft-white: rgba(255, 255, 255, 0.92);
+  /* 中性描线：原沙色线在冷灰底上会发浑，改用纯黑透明度，
+     取值复刻原设计的淡度（对比 1.14 / 1.22 / 1.45） */
+  --line-30: rgba(0, 0, 0, 0.06);
+  --line-40: rgba(0, 0, 0, 0.09);
+  --line-80: rgba(0, 0, 0, 0.16);
 
   /* —— 动效 —— */
   --ease: ease-in-out;
@@ -69,7 +71,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--surface-warm-white);
+  background: var(--surface-canvas);
   color: var(--color-charcoal);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -97,7 +99,7 @@ button { font: inherit; color: inherit; }
   z-index: 10;
   padding: var(--spacing-8) var(--spacing-16);
   background: var(--color-charcoal);
-  color: var(--color-warm-white);
+  color: var(--color-canvas);
   border-radius: var(--radius);
   font-size: var(--text-body);
   font-weight: var(--fw-regular);
@@ -144,7 +146,7 @@ button { font: inherit; color: inherit; }
   position: sticky;
   top: 0;
   z-index: 6;
-  background: var(--surface-warm-white);
+  background: var(--surface-canvas);
   border-bottom: 1px solid var(--line-30);
 }
 
@@ -559,7 +561,8 @@ body[data-view="results"] .year-nav { display: none; }
 
 .event:hover {
   border-color: var(--line-80);
-  background: rgba(255, 255, 255, 0.8);
+  /* 底色已经很浅，hover 只能再往纯白走一点才算「变亮」 */
+  background: #ffffff;
 }
 
 .event-head {
@@ -696,7 +699,7 @@ mark {
   padding: 0;
   border: 1px solid var(--line-40);
   border-radius: var(--radius);
-  background: var(--surface-warm-white);
+  background: var(--surface-canvas);
   color: var(--color-wood-ink);
   cursor: pointer;
   transition: color var(--t) var(--ease), border-color var(--t) var(--ease);

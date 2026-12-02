@@ -130,7 +130,7 @@
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
       '<rect width="64" height="64" rx="2" fill="#3d3d3d"/>' +
       '<text x="32" y="46" font-family="sans-serif" font-size="34" font-weight="300" ' +
-      'fill="#f5f0eb" text-anchor="middle">' + escapeXml(letter) + "</text></svg>";
+      'fill="#f5f5f7" text-anchor="middle">' + escapeXml(letter) + "</text></svg>";
     el.favicon.href = "data:image/svg+xml," + encodeURIComponent(svg);
   }
 

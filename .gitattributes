@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# CSV 由 Excel 保存为 GBK，按二进制处理避免换行符被改写
+*.csv -text
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.jpeg binary

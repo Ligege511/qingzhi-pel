@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>青稚 · PEL 选手档案</title>
+<meta name="description" content="PEL 选手青稚的赛事、直播与社交媒体动态归档，按时间顺序排列，每条附原始链接。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="青稚 · PEL 选手档案" />
+<meta property="og:description" content="PEL 选手青稚的赛事、直播与社交媒体动态归档，每条附原始链接。" />
+<meta name="theme-color" content="#ffffff" />
+<link id="favicon" rel="icon" href="data:," />
+<link rel="stylesheet" href="assets/fonts.css" />
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#main">
+      <span class="brand-mark" id="avatar" aria-hidden="true">青</span>
+      <span class="brand-text">青稚 · 档案</span>
+    </a>
+    <nav class="view-switch" id="view-switch" role="tablist" aria-label="视图切换">
+      <button type="button" role="tab" id="tab-timeline" data-view="timeline"
+              aria-selected="true" aria-controls="timeline" tabindex="0">时间线</button>
+      <button type="button" role="tab" id="tab-results" data-view="results"
+              aria-selected="false" aria-controls="results" tabindex="-1">赛事</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="shell hero" aria-labelledby="player-name">
+    <div class="hero-main">
+      <p class="eyebrow">PEL 选手档案</p>
+      <h1 id="player-name">青稚</h1>
+      <p class="hero-meta" id="player-meta">天霸 · 自由人</p>
+      <p class="hero-bio" id="player-bio">天道酬勤，青云稚上</p>
+    </div>
+    <dl class="facts" id="stats"></dl>
+  </section>
+
+  <section class="shell filters" aria-label="筛选与搜索">
+    <div class="filters-row">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M16 16l4.5 4.5"></path>
+        </svg>
+        <input id="search" type="search" placeholder="搜索标题、赛事或平台" autocomplete="off" aria-label="搜索记录" />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="filter-lines">
+      <div class="filter-line" role="group" aria-label="按类型筛选">
+        <span class="filter-label">类型</span>
+        <div class="chips" id="type-filters"></div>
+      </div>
+      <div class="filter-line" role="group" aria-label="按平台筛选">
+        <span class="filter-label">平台</span>
+        <div class="chips" id="platform-filters"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell content">
+    <div class="content-grid">
+      <aside class="year-nav" id="year-jump" role="navigation" aria-label="按年份跳转"></aside>
+      <div class="content-main">
+        <div id="timeline" class="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="0"></div>
+        <div id="results" class="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0" hidden></div>
+        <p class="empty" id="empty" hidden></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button type="button" class="to-top" id="to-top" hidden aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <p>名次与赛果以赛事官方公布为准。每条记录均指向原始来源。</p>
+    <p class="footer-meta">最后更新 <time id="updated">2026-12-02</time></p>
+  </div>
+</footer>
+
+<script src="data/records.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

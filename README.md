@@ -11,27 +11,48 @@
 ├─ index.html              页面骨架
 ├─ publish.cmd             ★ 双击即可发布（内部调用 publish.ps1）
 ├─ publish.ps1             发布逻辑：生成 + 提交 + 推送
+├─ README.md               本文件
+│
 ├─ assets/
-│  ├─ style.css            设计令牌 + 布局（北欧极简：暖灰白、细线、2px 圆角）
+│  ├─ style.css            设计令牌 + 布局（北欧极简 · 纯中性单色）
 │  ├─ design.md            风格规格来源
 │  ├─ app.js               渲染、筛选、搜索、URL 状态
-│  ├─ og.png               社交分享图（1200×630）
+│  ├─ og.png               社交分享图（1200×630，勿手改）
 │  ├─ fonts.css            由脚本生成的 @font-face（勿手改）
 │  └─ fonts/               自托管 woff2 子集（6 个，约 162 KB）
+│
 ├─ data/
 │  ├─ player.json          选手信息（页头显示）
-│  ├─ records.csv          ★ 你平时只需要改这个文件
+│  ├─ records.csv          ★ 平时只需要改这个文件
 │  └─ records.js           由脚本生成，页面实际读取它（勿手改）
+│
 ├─ tools/
-│  ├─ csv_to_records.py    CSV → records.js 转换 + 校验 + 顺带重建字体
-│  ├─ build_fonts.py       把字体子集化到页面用到的字符（3 字重 × 2 家族）
-│  ├─ make_og.py           生成 1200×630 社交分享图
-│  ├─ check_ui.py          三档宽度视觉回归
-│  ├─ check_interactions.py 交互回归
-│  └─ audit_design.py      设计规范审计
-└─ .github/
-   └─ workflows/deploy.yml 推送 main 后自动构建并发布到 GitHub Pages
+│  ├─ 【数据管线】
+│  ├─ csv_to_records.py    CSV → records.js，校验 + 顺带重建字体
+│  ├─ build_fonts.py       字体子集化到页面实际用到的字符（3 字重 × 2 家族）
+│  ├─ make_og.py           生成社交分享图
+│  ├─ stamp_assets.py      部署前给资源引用加内容指纹（CI 调用）
+│  ├─ 【验证】             以下 5 个都不会改动业务代码
+│  ├─ check_ui.py          三档宽度的视觉与结构回归
+│  ├─ check_interactions.py 交互回归（筛选/搜索/URL/键盘/空状态）
+│  ├─ check_hotareas.py    触控热区是否 >= 44px
+│  ├─ check_mobile.py      5 种真机视口打线上地址
+│  └─ audit_design.py      设计规范审计（字重/字号/圆角/色板/阴影）
+│
+├─ .github/workflows/
+│  └─ deploy.yml           推送 main 后自动构建并发布到 GitHub Pages
+├─ .gitattributes          换行规范（源码 LF，*.cmd CRLF，CSV 二进制）
+├─ .gitignore              忽略字体缓存、截图、崩溃日志
+└─ 数据库.code-workspace   VS Code 工作区
 ```
+
+运行时产生的目录（已在 `.gitignore` 中，不纳入版本管理）：
+
+| 路径 | 作用 | 可删？ |
+| --- | --- | --- |
+| `.fontcache/` | 字体源文件缓存（约 18 MB） | 可删，但下次重建字体需联网 |
+| `assets/fonts/.charset` | 字体子集指纹 | 可删，会导致下次重建 |
+| `tools/_shots/` | 验证脚本的截图产物 | 随便删 |
 
 ## 界面规范
 

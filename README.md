@@ -72,9 +72,23 @@
 python tools/check_ui.py            # 三档宽度：横向溢出、首屏位置、计算样式、控制台报错
 python tools/check_interactions.py  # 筛选叠加、搜索高亮、URL 深链、键盘、回到顶部、空状态
 python tools/audit_design.py        # 字重/字号/圆角/过渡/阴影/色板 是否符合规范
+python tools/check_mobile.py        # 5 种真机视口打线上地址（需先部署）
 ```
 
-三个脚本都依赖 `pip install playwright` + `python -m playwright install chromium`，产物截图在 `tools/_shots/`（已 gitignore）。
+前三个依赖 `pip install playwright` + `python -m playwright install chromium`，产物截图在 `tools/_shots/`（已 gitignore）。
+
+### 缓存与资源指纹
+
+GitHub Pages 给 assets 返回 `Cache-Control: max-age=600`。若 CSS 文件名固定不变，手机会在最多 10 分钟内继续用旧样式。
+
+因此部署时 `tools/stamp_assets.py` 会给 `index.html` 的引用与 `fonts.css` 内的字体 URL 追加 `?v=<内容哈希>`：
+
+```
+assets/style.css?v=d3a8682c
+fonts/inter-200.woff2?v=5418946f
+```
+
+文件内容一变 URL 就变，缓存自动失效，**不需要手动改版本号**。该脚本只在 CI 对 `_site` 执行，本地 `index.html` 保持干净（`file://` 下带 `?v=` 反而会 404）。
 
 ## 日常使用（3 步）
 

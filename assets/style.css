@@ -850,6 +850,22 @@ mark {
   html { scroll-behavior: auto; }
 }
 
+/* =========================================================
+   矮屏手机（iPhone SE 667px 及以下）—— 再压一档，让首条记录进入首屏
+   ========================================================= */
+@media (max-width: 767px) and (max-height: 720px) {
+  .hero {
+    padding-top: var(--spacing-24);
+    padding-bottom: var(--spacing-16);
+  }
+
+  .hero-bio { margin-top: var(--spacing-8); }
+
+  .filters { padding-bottom: var(--spacing-16); }
+
+  .content { padding-top: var(--spacing-24); }
+}
+
 @media print {
   .site-header, .filters, .year-nav, .view-switch, .to-top { display: none; }
   .entry, .stage, .event { break-inside: avoid; }

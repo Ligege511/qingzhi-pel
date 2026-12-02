@@ -38,6 +38,9 @@ jobs:
           cp data/records.js data/player.json _site/data/
           touch _site/.nojekyll
 
+      - name: 给资源加内容指纹（避免浏览器用旧缓存）
+        run: python tools/stamp_assets.py _site
+
       - uses: actions/configure-pages@v5
         with:
           # 仓库首次部署时自动启用 Pages（无需手动去 Settings 里点）

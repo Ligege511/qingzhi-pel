@@ -58,6 +58,27 @@
 1. **h1 用 48px**，而 design.md 的 `--text-display` 是 34px。名字是本站唯一的主视觉焦点，34px 与统计数字的 20px 拉不开层级。移动端仍回落 34px。
 2. **次级文字加深**。design.md 里木色 `#a89279` 对暖白底只有 **2.63:1**、灰蓝 `#7ba0b8` 只有 **2.45:1**，都达不到 WCAG AA（4.5:1）。因此保留这两个色作为装饰，另设 `--color-wood-ink` `#7d6851`（4.67:1）与 `--color-moss-ink` `#4c6859`（5.40:1）专供文字。
 
+### 触控热区
+
+筛选 chip 视觉高度只有 29px、条目链接 27px，直接点击偏小。用透明 `::before` 把热区撑到 **44×44**（WCAG 2.5.5 AAA），**视觉与布局零影响**：
+
+```css
+.chip::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 100%; min-width: 44px; height: 44px;
+  transform: translate(-50%, -50%);
+}
+```
+
+两点需要注意：
+
+- 移动端 `.chips` 是 `overflow-x: auto` 的滚动容器，CSS 会把它算成 `overflow-y: auto`，热区的溢出**会被裁掉**。因此配了 `padding: 8px` + `margin: -8px`：盒子变大供热区伸展，占位与内容位置不变。
+- 热区不能互相抢点击。chip 间距 24px、热区左右各溢出 ≤8px；`filter-line` 行距 16px、热区上下各溢出 7.5px，均不会重叠。
+
+验证用 `python tools/check_hotareas.py` —— `getBoundingClientRect()` **不包含伪元素**，必须靠 `elementFromPoint` 逐像素向外探测才是真实热区。
+
 ### 字体自托管
 
 `tools/build_fonts.py` 会把 Inter 与 Noto Sans SC 子集化到「页面实际出现的字符」，产出 6 个 woff2（3 字重 × 2 家族，约 162 KB）与 `assets/fonts.css`。
@@ -72,6 +93,7 @@
 python tools/check_ui.py            # 三档宽度：横向溢出、首屏位置、计算样式、控制台报错
 python tools/check_interactions.py  # 筛选叠加、搜索高亮、URL 深链、键盘、回到顶部、空状态
 python tools/audit_design.py        # 字重/字号/圆角/过渡/阴影/色板 是否符合规范
+python tools/check_hotareas.py      # chip / link-out 真实触控热区是否 >= 44px
 python tools/check_mobile.py        # 5 种真机视口打线上地址（需先部署）
 ```
 

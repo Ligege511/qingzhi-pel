@@ -377,6 +377,19 @@ h1 {
   transition: color var(--t) var(--ease);
 }
 
+/* 视觉高度仍为 29px，透明热区扩到 44×44（WCAG 2.5.5 AAA）。
+   左右最多各溢出 8px，而相邻 chip 间距 24px，不会抢走邻居的点击。 */
+.chip::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100%;
+  min-width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
 .chip::after {
   content: "";
   position: absolute;
@@ -496,6 +509,7 @@ h1 {
 }
 
 .link-out {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -505,6 +519,17 @@ h1 {
   color: var(--color-moss-ink);
   border-bottom: 1px solid var(--line-40);
   transition: color var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+
+/* 文字高度 27px，热区同样补到 44px；上下溢出落在 entry 的内边距里 */
+.link-out::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
 }
 
 .link-out:hover {
@@ -717,14 +742,22 @@ mark {
     overflow-x: auto;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    /* overflow-x 一旦不是 visible，overflow-y 也会被算成 auto，
+       44px 热区的溢出会被裁掉。用「内边距 + 等量负外边距」给热区腾出空间：
+       盒子变大但占位与内容位置完全不变，视觉零影响。 */
+    padding: var(--spacing-8);
+    margin: calc(var(--spacing-8) * -1);
     /* 右侧渐隐，提示还能横向滑动 */
     mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent 100%);
   }
 
+  .chip { flex: none; }
+
   .chips::-webkit-scrollbar { display: none; }
 
-  .chip { flex: none; }
+  /* 内边距让 chips 变高，基线对齐会把「类型 / 平台」标签顶偏，改为居中 */
+  .filter-line { align-items: center; }
 
   .content { padding-top: var(--spacing-40); padding-bottom: var(--spacing-80); }
   .content-grid { gap: var(--spacing-24); }

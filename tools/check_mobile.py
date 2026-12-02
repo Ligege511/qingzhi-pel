@@ -45,10 +45,20 @@ PROBE = """
     entryCols: entry ? cs(entry).gridTemplateColumns : null,
     headerHeight: cs(document.querySelector('.site-header')).height,
     fontsLoaded: [...document.fonts].filter(f => f.status === 'loaded').map(f => f.weight),
-    tapTargets: [...document.querySelectorAll('button, a')].filter(e => {
+    tapTargets: [...document.querySelectorAll('.chip, .link-out')].map(e => {
+      // bbox 不含 ::before，必须探测真实热区
+      e.scrollIntoView({ block: 'center', behavior: 'instant' });
       const r = e.getBoundingClientRect();
-      return r.width > 0 && r.height > 0 && (r.height < 32 || r.width < 24);
-    }).map(e => (e.textContent || '').trim().slice(0, 12) + ` (${Math.round(e.getBoundingClientRect().height)}px)`),
+      const cx = r.left + r.width / 2;
+      const hit = y => {
+        const h = document.elementFromPoint(cx, y);
+        return h && (h === e || e.contains(h));
+      };
+      let top = r.top, bottom = r.bottom;
+      for (let y = Math.floor(r.top) - 1; y > r.top - 40; y--) { if (!hit(y)) break; top = y; }
+      for (let y = Math.ceil(r.bottom) + 1; y < r.bottom + 40; y++) { if (!hit(y)) break; bottom = y; }
+      return { text: (e.textContent || '').trim().slice(0, 10), hotH: Math.round(bottom - top) };
+    }).filter(t => t.hotH < 44),
   };
 }
 """
@@ -95,12 +105,12 @@ def main() -> int:
         for k in keys[2:]:
             print(f"  {k:<18} {d[k]}")
 
-    print("\n=== 触控尺寸告警 ===")
+    print("\n=== 触控热区（要求 >= 44px，探测 ::before）===")
     for d in rows:
         if d["tapTargets"]:
             print(f"  {d['device']}: {d['tapTargets'][:6]}")
     if not any(d["tapTargets"] for d in rows):
-        print("  无小于 32px 的可点区域")
+        print("  全部 chip / link-out 热区 >= 44px")
 
     print("\n=== 字体 ===")
     for d in rows:

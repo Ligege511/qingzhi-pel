@@ -12,45 +12,69 @@
 ├─ publish.cmd             ★ 双击即可发布（内部调用 publish.ps1）
 ├─ publish.ps1             发布逻辑：生成 + 提交 + 推送
 ├─ assets/
-│  ├─ style.css            设计令牌 + 布局（浅色、发丝线、单一强调色）
+│  ├─ style.css            设计令牌 + 布局（北欧极简：暖灰白、细线、2px 圆角）
+│  ├─ design.md            风格规格来源
 │  ├─ app.js               渲染、筛选、搜索、URL 状态
+│  ├─ og.png               社交分享图（1200×630）
 │  ├─ fonts.css            由脚本生成的 @font-face（勿手改）
-│  └─ fonts/               自托管 woff2 子集（共约 115 KB）
+│  └─ fonts/               自托管 woff2 子集（6 个，约 162 KB）
 ├─ data/
 │  ├─ player.json          选手信息（页头显示）
 │  ├─ records.csv          ★ 你平时只需要改这个文件
 │  └─ records.js           由脚本生成，页面实际读取它（勿手改）
 ├─ tools/
 │  ├─ csv_to_records.py    CSV → records.js 转换 + 校验 + 顺带重建字体
-│  └─ build_fonts.py       把字体子集化到页面用到的字符
+│  ├─ build_fonts.py       把字体子集化到页面用到的字符（3 字重 × 2 家族）
+│  ├─ make_og.py           生成 1200×630 社交分享图
+│  ├─ check_ui.py          三档宽度视觉回归
+│  ├─ check_interactions.py 交互回归
+│  └─ audit_design.py      设计规范审计
 └─ .github/
    └─ workflows/deploy.yml 推送 main 后自动构建并发布到 GitHub Pages
 ```
 
 ## 界面规范
 
-改样式时请沿用 `assets/style.css` 顶部的令牌，不要在组件里写死数值。
+风格：**北欧极简（Hygge Minimal）** —— 暖灰白画布、细线、极慢过渡，把「安静」做成可测量的参数。
+规格来源见 `assets/design.md`。改样式时沿用 `assets/style.css` 顶部的令牌，不要在组件里写死数值。
 
-| 项目 | 取值                                                                                                                      |
-| ---- | ------------------------------------------------------------------------------------------------------------------------- |
-| 颜色 | `#111` 正文、`#666` 次要、`#F5F5F5` 面、`#FFF` 底、`#E5E5E5` 发丝线，强调色仅 `#334E68`（深灰蓝，对白 8.6:1） |
-| 栅格 | 375 → 4 栏，768 → 8 栏，1024+ → 12 栏宽（`--shell` 1120px）；1024+ 内容区为「左侧 128px 年份粘性导航 + 右侧正文」    |
-| 间距 | 8 / 16 / 24 / 32 / 48 / 64（`--s-1` … `--s-6`）                                                                      |
-| 字号 | 40 / 28 / 20 / 16 / 14；字重仅 400 与 700                                                                                 |
-| 字体 | Inter（西文）+ Noto Sans SC（中文），单一无衬线家族；**自托管**，不请求任何外部域名                                 |
-| 圆角 | 统一 10px（`--r`）                                                                                                      |
-| 动效 | 150ms `cubic-bezier(0, 0, .2, 1)`，无缩放与弹跳                                                                         |
-| 阴影 | 仅浮层使用（`--shadow`），当前只有「回到顶部」按钮                                                                      |
+| 项目 | 取值 |
+| --- | --- |
+| 画布 | `--color-warm-white` `#f5f0eb`（带木质暖调的米白） |
+| 文字 | 炭灰 `#3d3d3d`；次级用 `--color-wood-ink` `#7d6851` |
+| 强调 | 苔绿 `--color-moss` `#5a7a6b`；文字态用 `--color-moss-ink` `#4c6859` |
+| 装饰 | 木色 `#a89279`、沙 `#c9a88c`、灰蓝 `#7ba0b8`（**不可用于正文**） |
+| 描边 | `--line-30/40/80` = `rgba(212,205,197, .3/.4/.8)`，仅 1px |
+| 栅格 | 375 → 4 栏，768 → 8 栏，1024+ → 12 栏；`--page-max-width` 1040px |
+| 间距 | 8 / 16 / 24 / 40 / 56 / 80 / 120 / 160（`--spacing-*`） |
+| 字号 | 12 / 14 / 16 / 20 / 26 / 34 / 48；**字重仅 200 / 300 / 400** |
+| 字体 | Inter + Noto Sans SC，单一无衬线家族；**自托管**，不请求任何外部域名 |
+| 圆角 | 统一 2px（`--radius`），近乎直角 |
+| 动效 | 700ms `ease-in-out`（`--t` + `--ease`），hover 只改描边与底色，不位移不弹跳 |
+| 阴影 | 全站无阴影，靠 1px 描边与留白分区 |
 
-修改 `--accent` 一处即可换掉全站强调色。
+### 与 design.md 的两处偏离（有意为之）
+
+1. **h1 用 48px**，而 design.md 的 `--text-display` 是 34px。名字是本站唯一的主视觉焦点，34px 与统计数字的 20px 拉不开层级。移动端仍回落 34px。
+2. **次级文字加深**。design.md 里木色 `#a89279` 对暖白底只有 **2.63:1**、灰蓝 `#7ba0b8` 只有 **2.45:1**，都达不到 WCAG AA（4.5:1）。因此保留这两个色作为装饰，另设 `--color-wood-ink` `#7d6851`（4.67:1）与 `--color-moss-ink` `#4c6859`（5.40:1）专供文字。
 
 ### 字体自托管
 
-`tools/build_fonts.py` 会把 Inter 与 Noto Sans SC 子集化到「页面实际出现的字符」，产出 4 个 woff2（约 115 KB）与 `assets/fonts.css`。
+`tools/build_fonts.py` 会把 Inter 与 Noto Sans SC 子集化到「页面实际出现的字符」，产出 6 个 woff2（3 字重 × 2 家族，约 162 KB）与 `assets/fonts.css`。
 
 - `python tools/csv_to_records.py` 末尾会自动调用它，**新增记录后不需要单独操作**
 - 若新增了生僻字而字体尚未重建，浏览器会回退到系统 CJK 字体（`PingFang SC` / `Microsoft YaHei`），不会显示方块
 - 单独重建：`python tools/build_fonts.py`（依赖 `pip install fonttools brotli`）
+
+### 自检脚本
+
+```powershell
+python tools/check_ui.py            # 三档宽度：横向溢出、首屏位置、计算样式、控制台报错
+python tools/check_interactions.py  # 筛选叠加、搜索高亮、URL 深链、键盘、回到顶部、空状态
+python tools/audit_design.py        # 字重/字号/圆角/过渡/阴影/色板 是否符合规范
+```
+
+三个脚本都依赖 `pip install playwright` + `python -m playwright install chromium`，产物截图在 `tools/_shots/`（已 gitignore）。
 
 ## 日常使用（3 步）
 

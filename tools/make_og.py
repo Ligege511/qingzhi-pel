@@ -19,17 +19,17 @@ FONT_DIR = ROOT / "assets" / "fonts"
 OUT = ROOT / "assets" / "og.png"
 
 W, H = 1200, 630
-INK = (17, 17, 17)
-GRAY = (102, 102, 102)
-HAIRLINE = (229, 229, 229)
-ACCENT = (51, 78, 104)
-WHITE = (255, 255, 255)
+INK = (61, 61, 61)          # --color-charcoal
+WOOD = (125, 104, 81)       # --color-wood-ink（AA 安全版木色）
+MOSS = (90, 122, 107)       # --color-moss
+HAIRLINE = (220, 213, 205)  # rgba(212,205,197,.8) 叠在暖白上的实色近似
+BG = (245, 240, 235)        # --color-warm-white
 PAD = 96
 
-# 纵向节奏（8pt 体系）：姓名 → 战队/位置 → 简介 → 发丝线 → 域名
+# 纵向节奏（8pt 体系）
 NAME_Y = 196
-META_Y = 398
-BIO_Y = 456
+META_Y = 400
+BIO_Y = 458
 RULE_Y = 512
 FOOT_Y = 528
 
@@ -64,24 +64,23 @@ def main() -> int:
     role = player.get("role") or ""
     bio = player.get("bio") or ""
 
-    img = Image.new("RGB", (W, H), WHITE)
+    img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        noto700 = load_font("noto-sans-sc-700.woff2", 124, tmp)
-        noto400 = load_font("noto-sans-sc-400.woff2", 36, tmp)
-        noto400s = load_font("noto-sans-sc-400.woff2", 30, tmp)
-        noto700s = load_font("noto-sans-sc-700.woff2", 30, tmp)
-        inter700 = load_font("inter-700.woff2", 34, tmp)
-        inter400 = load_font("inter-400.woff2", 28, tmp)
+        noto300 = load_font("noto-sans-sc-300.woff2", 124, tmp)
+        noto300b = load_font("noto-sans-sc-300.woff2", 30, tmp)
+        noto400 = load_font("noto-sans-sc-400.woff2", 34, tmp)
+        noto400s = load_font("noto-sans-sc-400.woff2", 28, tmp)
+        inter300 = load_font("inter-300.woff2", 26, tmp)
 
-        # 顶部：强调色短线 + kicker
-        draw.rectangle([PAD, PAD, PAD + 48, PAD + 4], fill=ACCENT)
-        tracked(draw, (PAD, PAD + 26), "PEL 选手档案", noto700s, GRAY, 2)
+        # 顶部：苔绿短线 + 标签
+        draw.rectangle([PAD, PAD, PAD + 40, PAD + 2], fill=MOSS)
+        tracked(draw, (PAD, PAD + 24), "PEL 选手档案", noto300b, WOOD, 3)
 
-        # 姓名
-        draw.text((PAD - 6, NAME_Y), name, font=noto700, fill=INK)
+        # 姓名（display 34px 风格 → 大字仍用 300 字重）
+        draw.text((PAD - 4, NAME_Y), name, font=noto300, fill=INK)
 
         # 战队 · 位置
         meta = " · ".join(p for p in (team, role) if p)
@@ -90,21 +89,21 @@ def main() -> int:
 
         # 简介
         if bio:
-            draw.text((PAD, BIO_Y), bio, font=noto400s, fill=GRAY)
+            draw.text((PAD, BIO_Y), bio, font=noto400s, fill=WOOD)
 
         # 底部发丝线 + 域名
         draw.rectangle([PAD, RULE_Y, W - PAD, RULE_Y + 1], fill=HAIRLINE)
         draw.text(
             (PAD, FOOT_Y),
             "ligege511.github.io/qingzhi-pel",
-            font=inter400,
-            fill=GRAY,
+            font=inter300,
+            fill=WOOD,
         )
 
         # 右下角：三类内容来源
         tags = "赛事   直播   社媒"
         tw = draw.textlength(tags, font=noto400s)
-        draw.text((W - PAD - tw, FOOT_Y + 2), tags, font=noto400s, fill=GRAY)
+        draw.text((W - PAD - tw, FOOT_Y + 2), tags, font=noto400s, fill=WOOD)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)

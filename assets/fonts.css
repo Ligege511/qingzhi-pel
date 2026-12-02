@@ -5,17 +5,41 @@
 @font-face {
   font-family: "Inter";
   font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url("fonts/inter-200.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/inter-300.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
   font-weight: 400;
   font-display: swap;
   src: url("fonts/inter-400.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: "Inter";
+  font-family: "Noto Sans SC";
   font-style: normal;
-  font-weight: 700;
+  font-weight: 200;
   font-display: swap;
-  src: url("fonts/inter-700.woff2") format("woff2");
+  src: url("fonts/noto-sans-sc-200.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/noto-sans-sc-300.woff2") format("woff2");
 }
 
 @font-face {
@@ -24,12 +48,4 @@
   font-weight: 400;
   font-display: swap;
   src: url("fonts/noto-sans-sc-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Noto Sans SC";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("fonts/noto-sans-sc-700.woff2") format("woff2");
 }

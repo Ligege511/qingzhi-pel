@@ -128,9 +128,9 @@
   function setFavicon(letter) {
     var svg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-      '<rect width="64" height="64" rx="14" fill="#111111"/>' +
-      '<text x="32" y="46" font-family="sans-serif" font-size="36" font-weight="700" ' +
-      'fill="#ffffff" text-anchor="middle">' + escapeXml(letter) + "</text></svg>";
+      '<rect width="64" height="64" rx="2" fill="#3d3d3d"/>' +
+      '<text x="32" y="46" font-family="sans-serif" font-size="34" font-weight="300" ' +
+      'fill="#f5f0eb" text-anchor="middle">' + escapeXml(letter) + "</text></svg>";
     el.favicon.href = "data:image/svg+xml," + encodeURIComponent(svg);
   }
 
@@ -203,11 +203,16 @@
       });
     }
 
+    // 只有一个平台时不渲染筛选，整行隐藏，避免留下孤零零的「平台」标签
+    var platformLine = el.platforms.closest(".filter-line");
+    if (platformLine) platformLine.hidden = el.platforms.children.length === 0;
+
     var perYear = {};
     records.forEach(function (rec) {
       perYear[rec.date.y] = (perYear[rec.date.y] || 0) + 1;
     });
-    uniqueYears().sort(function (a, b) { return b - a; }).forEach(function (year) {
+    var years = uniqueYears().sort(function (a, b) { return b - a; });
+    years.forEach(function (year) {
       var btn = document.createElement("button");
       btn.type = "button";
       btn.dataset.year = String(year);
@@ -222,6 +227,9 @@
       });
       el.years.appendChild(btn);
     });
+
+    // 只有一个年份时导航没有跳转价值，只是重复标题
+    el.years.hidden = years.length < 2;
 
     sync();
   }

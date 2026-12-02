@@ -11,8 +11,8 @@
 
 当 records.csv 新增了生僻字时重跑一次即可（csv_to_records.py 会自动调用）。
 产物：
-    assets/fonts/inter-{400,700}.woff2
-    assets/fonts/noto-sans-sc-{400,700}.woff2
+    assets/fonts/inter-{200,300,400}.woff2
+    assets/fonts/noto-sans-sc-{200,300,400}.woff2
     assets/fonts.css
 """
 
@@ -31,10 +31,16 @@ OUT_DIR = ROOT / "assets" / "fonts"
 OUT_CSS = ROOT / "assets" / "fonts.css"
 CHARSET_STAMP = OUT_DIR / ".charset"
 
+# 北欧极简风只用极细字重：200（展示）/ 300（正文与标题）/ 400（小标签）
+WEIGHTS = (200, 300, 400)
+WEIGHT_STAMP = "/".join(str(w) for w in WEIGHTS)
+
 UA = "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:27.0) Gecko/20100101 Firefox/27.0"
 CSS_API = (
     "https://fonts.googleapis.com/css2"
-    "?family=Inter:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap"
+    f"?family=Inter:wght@{';'.join(map(str, WEIGHTS))}"
+    f"&family=Noto+Sans+SC:wght@{';'.join(map(str, WEIGHTS))}"
+    "&display=swap"
 )
 
 SOURCES = [  # 用来收集字符的文件
@@ -101,11 +107,12 @@ def download_sources() -> list[tuple[str, int, Path]]:
 def build() -> int:
     chars = collect_chars()
 
-    # 字符集没变就不必重新下载与子集化（csv_to_records 每次都会调用这里）
+    # 字符集与字重都没变就不必重新下载与子集化（csv_to_records 每次都会调用这里）
+    signature = WEIGHT_STAMP + "\n" + chars
     if CHARSET_STAMP.exists() and OUT_CSS.exists():
         try:
-            if CHARSET_STAMP.read_text(encoding="utf-8") == chars:
-                print(f"字体子集无变化（{len(chars)} 字符），跳过")
+            if CHARSET_STAMP.read_text(encoding="utf-8") == signature:
+                print(f"字体子集无变化（{len(chars)} 字符 / 字重 {WEIGHT_STAMP}），跳过")
                 return 0
         except OSError:
             pass
@@ -167,7 +174,7 @@ def build() -> int:
         encoding="utf-8",
     )
 
-    CHARSET_STAMP.write_text(chars, encoding="utf-8")
+    CHARSET_STAMP.write_text(signature, encoding="utf-8")
 
     print(f"字符数 {len(chars)}，字体合计 {total / 1024:.1f} KB")
     print(f"已写入 {OUT_CSS.relative_to(ROOT)}")

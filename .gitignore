@@ -12,3 +12,6 @@ debug.log
 # Python
 __pycache__/
 *.pyc
+
+# 自检脚本截图
+tools/_shots/

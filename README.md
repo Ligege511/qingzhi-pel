@@ -9,7 +9,8 @@
 ```
 数据库/
 ├─ index.html              页面骨架
-├─ publish.ps1             ★ 一条命令发布（生成 + 提交 + 推送）
+├─ publish.cmd             ★ 双击即可发布（内部调用 publish.ps1）
+├─ publish.ps1             发布逻辑：生成 + 提交 + 推送
 ├─ assets/
 │  ├─ style.css            设计令牌 + 布局（浅色、发丝线、单一强调色）
 │  ├─ app.js               渲染、筛选、搜索、URL 状态
@@ -118,16 +119,18 @@
 ### 首次发布（只做一次）
 
 1. 在 GitHub 上新建空仓库 `qingzhi-pel`（**不要**勾选 README / .gitignore / license）；
-2. 本地关联远程并推送：
+2. 本地仓库和远程地址已经配好了，直接发布：
 
    ```powershell
-   git remote add origin https://github.com/Ligege511/qingzhi-pel.git
    .\publish.ps1 "首次发布"
    ```
 
 3. 首次推送会弹出浏览器，登录 GitHub 授权即可（凭据由 Git Credential Manager 保存）；
 4. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**；
 5. 等约 40 秒，访问 `https://ligege511.github.io/qingzhi-pel/`。
+
+> 提交身份目前设为 `Ligege511 <Ligege511@users.noreply.github.com>`。想让它和你的 GitHub 账号关联，去 Settings → Emails 复制你专属的 noreply 地址，然后
+> `git config --global user.email "那个地址"`。
 
 ### 日常发布
 
@@ -136,6 +139,8 @@
 .\publish.ps1 "补充 12 月微博动态"    # 自定义提交信息
 .\publish.ps1 -Preview               # 只本地重建，不提交
 ```
+
+也可以直接**双击 `publish.cmd`**（等价于不带参数运行，失败时会停住让你看报错）。
 
 脚本会依次：检查环境 → 跑 `csv_to_records.py` → `git add/commit` → `git push` → 打印线上地址。
 **转换失败时会直接中止，不会提交坏数据。**

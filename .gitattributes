@@ -1,5 +1,9 @@
 * text=auto eol=lf
 
+# cmd.exe 需要 CRLF，否则批处理会解析异常
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
 # CSV 由 Excel 保存为 GBK，按二进制处理避免换行符被改写
 *.csv -text
 *.woff2 binary

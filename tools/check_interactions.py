@@ -56,6 +56,18 @@ def main() -> int:
             page.click("#type-filters .chip[data-label='全部']")
             page.wait_for_timeout(200)
 
+        # 月份筛选
+        month_chip = page.locator("#month-filters .chip:not([data-label='全部'])").first
+        if month_chip.count():
+            label = month_chip.get_attribute("data-label")
+            month_chip.click()
+            page.wait_for_timeout(200)
+            filtered = count_entries(page)
+            check(f"月份筛选：{label}", 0 < filtered < total, f"{filtered}/{total}")
+            check("URL 写入月份", "month=" in page.url, page.url.split("#")[-1])
+            page.click("#month-filters .chip[data-label='全部']")
+            page.wait_for_timeout(200)
+
         # 搜索 + 高亮：取首条标题中的一个词，保证能命中
         first_title = page.locator(".entry-title").first.inner_text()
         keyword = first_title[:2]
@@ -113,6 +125,12 @@ def main() -> int:
         page.wait_for_timeout(300)
         active = page.locator("#type-filters .chip[aria-pressed='true']").inner_text()
         check("深链还原类型", active == "社媒发布", active)
+
+        page.goto(URL + "#?month=6")
+        page.wait_for_selector(".entry, .empty", timeout=10000)
+        page.wait_for_timeout(300)
+        active_month = page.locator("#month-filters .chip[aria-pressed='true']").inner_text()
+        check("深链还原月份", active_month == "6月", active_month)
 
         # 空状态
         page.fill("#search", "不存在的关键词zzz")

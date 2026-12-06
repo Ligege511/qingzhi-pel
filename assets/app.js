@@ -32,8 +32,8 @@
 
   var ALL = "全部";
 
-  var state = { view: "timeline", type: ALL, platform: ALL, query: "" };
-  var savedFilters = { type: ALL, platform: ALL };
+  var state = { view: "timeline", type: ALL, platform: ALL, month: ALL, query: "" };
+  var savedFilters = { type: ALL, platform: ALL, month: ALL };
 
   var records = raw.map(normalize).filter(Boolean);
   records.sort(function (a, b) {
@@ -58,6 +58,7 @@
     count: document.getElementById("result-count"),
     types: document.getElementById("type-filters"),
     platforms: document.getElementById("platform-filters"),
+    months: document.getElementById("month-filters"),
     years: document.getElementById("year-jump"),
     timeline: document.getElementById("timeline"),
     results: document.getElementById("results"),
@@ -272,15 +273,43 @@
       });
     }
 
+    var months = [];
+    records.forEach(function (rec) {
+      if (rec.date.m && months.indexOf(rec.date.m) === -1) months.push(rec.date.m);
+    });
+    months.sort(function (a, b) { return a - b; });
+
+    if (months.length > 1) {
+      el.months.appendChild(chip(ALL, function () {
+        state.month = ALL;
+        sync();
+        render();
+      }, ALL));
+      months.forEach(function (m) {
+        el.months.appendChild(chip(m + "月", function () {
+          state.month = String(m);
+          sync();
+          render();
+        }, String(m)));
+      });
+    }
+
     // 只有一个平台时不渲染筛选，整行隐藏，避免留下孤零零的「平台」标签
     var platformLine = el.platforms.closest(".filter-line");
     if (platformLine) platformLine.hidden = el.platforms.children.length === 0;
+    var monthLine = el.months.closest(".filter-line");
+    if (monthLine) monthLine.hidden = el.months.children.length === 0;
 
+    sync();
+  }
+
+  function renderYearNav(list) {
     var perYear = {};
-    records.forEach(function (rec) {
+    list.forEach(function (rec) {
       perYear[rec.date.y] = (perYear[rec.date.y] || 0) + 1;
     });
-    var years = uniqueYears().sort(function (a, b) { return b - a; });
+    var years = Object.keys(perYear).map(Number).sort(function (a, b) { return b - a; });
+    el.years.innerHTML = "";
     years.forEach(function (year) {
       var btn = document.createElement("button");
       btn.type = "button";
@@ -296,29 +325,30 @@
       });
       el.years.appendChild(btn);
     });
-
     // 只有一个年份时导航没有跳转价值，只是重复标题
     el.years.hidden = years.length < 2;
-
-    sync();
   }
 
-  function chip(label, onClick) {
+  function chip(label, onClick, value) {
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "chip";
     btn.textContent = label;
     btn.dataset.label = label;
+    btn.dataset.value = value == null ? label : String(value);
     btn.addEventListener("click", onClick);
     return btn;
   }
 
   function sync() {
     each(el.types, function (node) {
-      node.setAttribute("aria-pressed", node.dataset.label === state.type ? "true" : "false");
+      node.setAttribute("aria-pressed", node.dataset.value === state.type ? "true" : "false");
     });
     each(el.platforms, function (node) {
-      node.setAttribute("aria-pressed", node.dataset.label === state.platform ? "true" : "false");
+      node.setAttribute("aria-pressed", node.dataset.value === state.platform ? "true" : "false");
+    });
+    each(el.months, function (node) {
+      node.setAttribute("aria-pressed", node.dataset.value === state.month ? "true" : "false");
     });
   }
 
@@ -368,12 +398,14 @@
 
     if (state.view !== view) {
       if (view === "results") {
-        savedFilters = { type: state.type, platform: state.platform };
+        savedFilters = { type: state.type, platform: state.platform, month: state.month };
         state.type = ALL;
         state.platform = ALL;
+        state.month = ALL;
       } else {
         state.type = savedFilters.type;
         state.platform = savedFilters.platform;
+        state.month = savedFilters.month;
       }
       state.view = view;
     }
@@ -417,6 +449,9 @@
     var platform = params.get("platform");
     if (platform) state.platform = platform;
 
+    var month = parseInt(params.get("month"), 10);
+    if (month >= 1 && month <= 12) state.month = String(month);
+
     var q = params.get("q");
     if (q) {
       state.query = q;
@@ -429,6 +464,7 @@
     if (state.view !== "timeline") params.set("view", state.view);
     if (state.type !== ALL) params.set("type", state.type);
     if (state.platform !== ALL) params.set("platform", state.platform);
+    if (state.month !== ALL) params.set("month", state.month);
     var q = state.query.trim();
     if (q) params.set("q", q);
 
@@ -441,6 +477,7 @@
     if (location.hash.indexOf("#?") !== 0) return;
     state.type = ALL;
     state.platform = ALL;
+    state.month = ALL;
     state.query = "";
     el.search.value = "";
     state.view = "timeline";
@@ -453,6 +490,7 @@
 
   function render() {
     var visible = records.filter(match);
+    renderYearNav(visible);
     if (state.view === "results") renderResults(visible);
     else renderTimeline(visible);
     writeHash();
@@ -824,6 +862,7 @@
   function match(rec) {
     if (state.type !== ALL && rec.type !== state.type) return false;
     if (state.platform !== ALL && rec.platform !== state.platform) return false;
+    if (state.month !== ALL && rec.date.m !== Number(state.month)) return false;
 
     var words = queryWords();
     if (!words.length) return true;

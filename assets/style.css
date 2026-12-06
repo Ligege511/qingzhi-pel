@@ -137,6 +137,36 @@ img, svg { display: block; }
   color: var(--ink);
 }
 
+/* 01 关于 / 02 荣誉：金色标签更强，白色标题收小 */
+#about .kicker,
+#honors .kicker {
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+}
+
+#about h2,
+#honors h2 {
+  font-size: clamp(20px, 2.1vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin-top: 12px;
+}
+
+.about-quote {
+  margin: 0;
+  padding-left: clamp(16px, 2vw, 24px);
+  border-left: 1px solid var(--gold);
+}
+
+.about-quote p {
+  font-size: clamp(18px, 1.9vw, 22px);
+  font-weight: var(--fw-light);
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+
 .lede {
   font-size: clamp(18px, 2.2vw, 25px);
   line-height: 1.7;
@@ -614,13 +644,13 @@ img, svg { display: block; }
 }
 
 .honor-event {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: var(--fw-light);
   color: var(--ink);
 }
 
 .honor-result {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: var(--fw-medium);
   letter-spacing: 0.04em;
   color: var(--gold);
@@ -802,6 +832,10 @@ img, svg { display: block; }
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+#month-filters .chip {
+  padding-inline: 13px;
 }
 
 .chip {

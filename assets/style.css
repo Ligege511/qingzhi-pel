@@ -139,14 +139,16 @@ img, svg { display: block; }
 
 /* 01 关于 / 02 荣誉：金色标签更强，白色标题收小 */
 #about .kicker,
-#honors .kicker {
+#honors .kicker,
+#archive .kicker {
   font-size: clamp(26px, 2.8vw, 40px);
   line-height: 1.2;
   letter-spacing: 0.12em;
 }
 
 #about h2,
-#honors h2 {
+#honors h2,
+#archive .archive-head h2 {
   font-size: clamp(20px, 2.1vw, 30px);
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -714,12 +716,12 @@ img, svg { display: block; }
 
 .view-switch button {
   min-height: 44px;
-  padding: 0 20px;
+  padding: 0 16px;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   cursor: pointer;
   transition: background var(--t) var(--ease), color var(--t) var(--ease),
@@ -736,8 +738,8 @@ img, svg { display: block; }
 }
 
 .filters {
-  margin-top: clamp(36px, 6vw, 60px);
-  padding: 22px 0;
+  margin-top: clamp(30px, 5vw, 48px);
+  padding: 18px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -754,9 +756,9 @@ img, svg { display: block; }
   display: flex;
   align-items: center;
   gap: 12px;
-  flex: 1 1 320px;
-  max-width: 560px;
-  padding: 12px 18px;
+  flex: 1 1 280px;
+  max-width: 460px;
+  padding: 10px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: rgba(201, 169, 106, 0.04);
@@ -785,7 +787,7 @@ img, svg { display: block; }
   background: transparent;
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .search input::placeholder { color: var(--faint); }
@@ -811,8 +813,8 @@ img, svg { display: block; }
 .filter-lines {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px 44px;
-  margin-top: 18px;
+  gap: 14px 32px;
+  margin-top: 14px;
 }
 
 .filter-line {
@@ -831,25 +833,32 @@ img, svg { display: block; }
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 #month-filters .chip {
-  padding-inline: 13px;
+  padding-inline: 10px;
 }
 
 .chip {
-  min-height: 44px;
-  padding: 0 16px;
+  position: relative;
+  min-height: 36px;
+  padding: 0 13px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--body);
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: border-color var(--t) var(--ease), background var(--t) var(--ease),
     color var(--t) var(--ease);
+}
+
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
 }
 
 .chip:hover {
@@ -872,6 +881,11 @@ img, svg { display: block; }
   gap: clamp(24px, 5vw, 64px);
   align-items: start;
   margin-top: 52px;
+}
+
+/* 赛事视图没有年份导航，内容占满整行 */
+body[data-view="results"] .content-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .year-nav {
@@ -1064,6 +1078,7 @@ mark {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--panel);
+  scroll-margin-top: 96px;
 }
 
 .event-head {

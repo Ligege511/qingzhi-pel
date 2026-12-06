@@ -495,9 +495,13 @@
 
   function render() {
     var visible = records.filter(match);
-    renderYearNav(visible);
-    if (state.view === "results") renderResults(visible);
-    else renderTimeline(visible);
+    if (state.view === "results") {
+      el.years.hidden = true;
+      renderResults(visible);
+    } else {
+      renderYearNav(visible);
+      renderTimeline(visible);
+    }
     writeHash();
   }
 

@@ -101,8 +101,18 @@
   /* ---------------- 关注卡数量 ---------------- */
 
   function updateFollowCount() {
-    var el = document.getElementById("follow-count");
-    if (el && records.length) el.textContent = fmt(records.length) + " 条动态的原始出处";
+    if (!records.length) return;
+    var counts = {};
+    records.forEach(function (rec) {
+      counts[rec.platform] = (counts[rec.platform] || 0) + 1;
+    });
+    function setText(id, text) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+    setText("follow-count", fmt(counts["微博"] || 0) + " 条动态的原始出处");
+    setText("follow-count-douyin", fmt(counts["抖音"] || 0) + " 件作品");
+    setText("follow-count-xhs", fmt(counts["小红书"] || 0) + " 篇笔记");
   }
 
   /* ---------------- 顶部导航状态 ---------------- */

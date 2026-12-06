@@ -1005,6 +1005,12 @@ mark {
   align-items: center;
 }
 
+.follow-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .follow-card {
   display: flex;
   align-items: center;

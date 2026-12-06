@@ -59,7 +59,7 @@ window.PEL_DATA = {
   },
   "meta": {
     "updated": "2026-12-06",
-    "total": 1730,
+    "total": 1741,
     "firstDate": "2020-03-31",
     "lastDate": "2026-12-05"
   },
@@ -2823,6 +2823,27 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "evt-20260816",
+      "date": "2026-08-16",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 EWC 世俱杯",
+      "title": "【2026EWC电竞世俱杯 和平精英项目】0816 总决赛D3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7674390951515165738",
+      "links": [
+        {
+          "name": "B站",
+          "url": "https://www.bilibili.com/video/BV1YjbX6VExf/?spm_id_from=333.1387.search.video_card.click"
+        }
+      ],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3x96kr5j93kkrni",
       "date": "2026-08-15",
       "type": "社媒发布",
@@ -2871,6 +2892,27 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "evt-20260815",
+      "date": "2026-08-15",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 EWC 世俱杯",
+      "title": "【2026EWC电竞世俱杯 和平精英项目】0815 总决赛D2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7674064536118350875",
+      "links": [
+        {
+          "name": "B站",
+          "url": "https://www.bilibili.com/video/BV1Liby6tEfc/?spm_id_from=333.1387.search.video_card.click"
+        }
+      ],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7673853948570324264",
       "date": "2026-08-14",
       "type": "社媒发布",
@@ -2900,6 +2942,27 @@ window.PEL_DATA = {
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xntwu4psezigpy",
       "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "evt-20260814",
+      "date": "2026-08-14",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 EWC 世俱杯",
+      "title": "【2026EWC电竞世俱杯 和平精英项目】0814 总决赛D1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7673753177275503651",
+      "links": [
+        {
+          "name": "B站",
+          "url": "https://www.bilibili.com/video/BV1digK6MEQw/?spm_id_from=333.1387.search.video_card.click"
+        }
+      ],
       "thumbnail": ""
     },
     {
@@ -2988,6 +3051,27 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "evt-20260812",
+      "date": "2026-08-12",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 EWC 世俱杯",
+      "title": "【2026EWC电竞世俱杯 和平精英项目】0812 复活赛D2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7673008053305857034",
+      "links": [
+        {
+          "name": "B站",
+          "url": "https://www.bilibili.com/video/BV1VLg56RE9T/?spm_id_from=333.1387.search.video_card.click"
+        }
+      ],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7672053432554999075",
       "date": "2026-08-10",
       "type": "社媒发布",
@@ -3057,6 +3141,27 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "evt-20260809",
+      "date": "2026-08-09",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 EWC 世俱杯",
+      "title": "【2026EWC电竞世俱杯 和平精英项目】0809 小组赛B组D2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7671639820247192622",
+      "links": [
+        {
+          "name": "B站",
+          "url": "https://www.bilibili.com/video/BV1jwum6SEuK/?spm_id_from=333.1387.search.video_card.click"
+        }
+      ],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7671258013860138281",
       "date": "2026-08-08",
       "type": "社媒发布",
@@ -3102,6 +3207,27 @@ window.PEL_DATA = {
       "importance": 1,
       "url": "https://www.douyin.com/video/7671236165948706091",
       "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "evt-20260808",
+      "date": "2026-08-08",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 EWC 世俱杯",
+      "title": "【2026EWC电竞世俱杯 和平精英项目】0808 小组赛B组D1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7671507025163326505",
+      "links": [
+        {
+          "name": "B站",
+          "url": "https://www.bilibili.com/video/BV1scuG6YE67/?spm_id_from=333.1387.search.video_card.click"
+        }
+      ],
       "thumbnail": ""
     },
     {
@@ -4302,6 +4428,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "evt-20260705",
+      "date": "2026-07-05",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 澳门邀请赛",
+      "title": "【2026澳门邀请赛】总决赛DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7658633781376652334",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xetc6q83he9scm",
       "date": "2026-07-04",
       "type": "社媒发布",
@@ -4387,6 +4529,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "evt-20260704",
+      "date": "2026-07-04",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 澳门邀请赛",
+      "title": "【2026澳门邀请赛】总决赛DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7658331089852847104",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5316616250197365",
       "date": "2026-07-03",
       "type": "社媒发布",
@@ -4415,6 +4573,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.xiaohongshu.com/explore/6a4764260000000021016acc",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "evt-20260703",
+      "date": "2026-07-03",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 澳门邀请赛",
+      "title": "【2026澳门邀请赛】总决赛DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7658136189052441642",
       "links": [],
       "thumbnail": ""
     },
@@ -4590,6 +4764,38 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3x8rb24dvu9nuxw",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "evt-20260630",
+      "date": "2026-06-30",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 澳门邀请赛",
+      "title": "【2026澳门邀请赛】小组赛DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7657091260297024547",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "evt-20260629",
+      "date": "2026-06-29",
+      "type": "赛事",
+      "platform": "抖音",
+      "event": "2026 澳门邀请赛",
+      "title": "【2026澳门邀请赛】小组赛DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7656638298391221300",
       "links": [],
       "thumbnail": ""
     },

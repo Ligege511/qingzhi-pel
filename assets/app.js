@@ -109,7 +109,7 @@
       el.avatar.textContent = name.slice(0, 1);
     }
 
-    setFavicon(name.slice(0, 1));
+    setFavicon(avatarUrl, name.slice(0, 1));
 
     var years = uniqueYears();
     var yearText = years.length
@@ -195,12 +195,17 @@
     el.stats.appendChild(wrap);
   }
 
-  function setFavicon(letter) {
+  function setFavicon(avatarUrl, letter) {
+    if (avatarUrl) {
+      el.favicon.href = "assets/favicon.png?v=2";
+      el.favicon.type = "image/png";
+      return;
+    }
     var svg =
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
-      '<rect width="64" height="64" rx="2" fill="#1d1d1f"/>' +
+      '<rect width="64" height="64" rx="10" fill="#141312"/>' +
       '<text x="32" y="46" font-family="sans-serif" font-size="34" font-weight="300" ' +
-      'fill="#f5f5f7" text-anchor="middle">' + escapeXml(letter) + "</text></svg>";
+      'fill="#c9a96a" text-anchor="middle">' + escapeXml(letter) + "</text></svg>";
     el.favicon.href = "data:image/svg+xml," + encodeURIComponent(svg);
   }
 

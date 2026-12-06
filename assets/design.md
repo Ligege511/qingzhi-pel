@@ -41,7 +41,7 @@
 | Meta / label | 400 | 12px | 1.5 | 0.1–0.26em |
 | Gold label / link | 500 | 12–13px | 1.5 | 0.1–0.26em |
 
-01 关于 / 02 荣誉两区采用反常规层级：金色 kicker 放大到 `clamp(26px, 2.8vw, 40px)`，白色标题收到 `clamp(20px, 2.1vw, 30px)`，保证金色字号大于白色标题。荣誉行的金色结果 16px，也大于白色赛事名 14px。
+01 关于 / 02 荣誉 / 03 物料库采用反常规层级：金色 kicker 放大到 `clamp(26px, 2.8vw, 40px)`，白色标题收到 `clamp(20px, 2.1vw, 30px)`，保证金色字号大于白色标题。荣誉行的金色结果 16px，也大于白色赛事名 14px。
 
 ## Spacing & Layout
 
@@ -101,6 +101,7 @@
 
 - 首屏主视觉：`assets/hero-qingzhi.webp`，青稚 PEL 夺冠庆祝照，人物靠右，照片做 8px 虚化（移动端 6px），左侧用暖炭灰遮罩保证文字可读。
 - 头像：`assets/avatar-qingzhi.webp`，44px 圆形，放在页头品牌位。
+- 网页图标：`assets/favicon.png`，暖炭底 + 金边圆形头像，同时用作 Apple Touch Icon。
 - 原图保留在 `assets/photos/` 作为源文件；页面只加载 WebP 派生图。
 - 真实肖像的使用需取得本人或俱乐部许可，本次素材由站点维护者提供。
 

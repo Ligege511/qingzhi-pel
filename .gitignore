@@ -20,3 +20,9 @@ tools/_shots/
 .weibo_cache/
 .weibo_cookie
 .weibo_profile/
+
+# 抖音 / 小红书抓取缓存与登录态（含凭据，务必不要提交）
+.douyin_cache/
+.douyin_profile*/
+.xhs_cache/
+.xhs_profile*/

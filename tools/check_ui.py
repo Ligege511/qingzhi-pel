@@ -70,10 +70,13 @@ def main() -> int:
 
             data = page.evaluate(PROBE)
             data["overflowX"] = data["docWidth"] > data["winWidth"] + 1
+            data["docHeight"] = page.evaluate("document.documentElement.scrollHeight")
             results[f"{w}x{h}"] = data
             page.screenshot(path=str(OUT / f"top-{w}.png"), full_page=False)
 
-            if w == 1440:
+            # Chrome 的整页截图有高度上限；记录多时页面可达几十万像素，
+            # 强拍会让渲染进程崩溃，因此只在安全高度内截图。
+            if w == 1440 and data["docHeight"] * 2 <= 16000:
                 page.screenshot(path=str(OUT / "full-1440.png"), full_page=True)
 
             # 赛事视图（无赛事记录时该 tab 会被隐藏，跳过）
@@ -84,7 +87,8 @@ def main() -> int:
                 data["resultsEventCount"] = page.locator(".event").count()
                 data["resultsStageCount"] = page.locator(".stage").count()
                 data["resultsIndexCount"] = page.locator(".event-index button").count()
-                if data["resultsEventCount"]:
+                results_height = page.evaluate("document.documentElement.scrollHeight")
+                if data["resultsEventCount"] and results_height * 2 <= 16000:
                     page.screenshot(path=str(OUT / f"results-{w}.png"), full_page=True)
             page.close()
         browser.close()

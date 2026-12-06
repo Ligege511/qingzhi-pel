@@ -47,6 +47,8 @@
   var el = {
     favicon: document.getElementById("favicon"),
     avatar: document.getElementById("avatar"),
+    profileFacts: document.getElementById("profile-facts"),
+    honors: document.getElementById("honors-list"),
     name: document.getElementById("player-name"),
     meta: document.getElementById("player-meta"),
     bio: document.getElementById("player-bio"),
@@ -69,6 +71,8 @@
   function init() {
     applyHash();
     renderHeader();
+    renderProfileFacts();
+    renderHonors();
     renderFilters();
     wireTabs();
     wireSearch();
@@ -96,7 +100,7 @@
     el.bio.textContent = bio;
     el.bio.hidden = !bio;
 
-    var avatarUrl = safeUrl(player.avatar);
+    var avatarUrl = safeImageUrl(player.avatar);
     if (avatarUrl) {
       el.avatar.textContent = "";
       el.avatar.style.backgroundImage = "url(\"" + avatarUrl.replace(/"/g, "%22") + "\")";
@@ -119,6 +123,64 @@
     addFact("最近更新", updated);
 
     el.updated.textContent = updated;
+  }
+
+  function renderProfileFacts() {
+    var host = el.profileFacts;
+    if (!host) return;
+    var rows = [
+      ["本名", player.realName],
+      ["ID", player.id],
+      ["位置", player.role],
+      ["英文 ID", player.englishId],
+      ["生日", player.birthday],
+      ["出生地", player.birthplace],
+      ["宠物", player.pet],
+      ["粉丝名", player.fanName]
+    ];
+    host.innerHTML = "";
+    rows.forEach(function (row) {
+      var value = str(row[1]);
+      if (!value) return;
+      var item = document.createElement("div");
+      var dt = document.createElement("dt");
+      dt.textContent = row[0];
+      var dd = document.createElement("dd");
+      dd.textContent = value;
+      item.appendChild(dt);
+      item.appendChild(dd);
+      host.appendChild(item);
+    });
+    host.hidden = !host.children.length;
+  }
+
+  function renderHonors() {
+    var host = el.honors;
+    if (!host) return;
+    var items = Array.isArray(player.honors) ? player.honors : [];
+    host.innerHTML = "";
+    items.forEach(function (item) {
+      var year = str(item && item.year);
+      var event = str(item && item.event);
+      var result = str(item && item.result);
+      if (!year || !event || !result) return;
+      var li = document.createElement("li");
+      li.className = "honor";
+      var y = document.createElement("span");
+      y.className = "honor-year";
+      y.textContent = year;
+      var e = document.createElement("span");
+      e.className = "honor-event";
+      e.textContent = event;
+      var r = document.createElement("span");
+      r.className = "honor-result";
+      r.textContent = result;
+      li.appendChild(y);
+      li.appendChild(e);
+      li.appendChild(r);
+      host.appendChild(li);
+    });
+    host.hidden = !host.children.length;
   }
 
   function addFact(label, value) {
@@ -892,6 +954,11 @@
   function safeUrl(value) {
     var url = str(value);
     return /^https?:\/\//i.test(url) ? url : "";
+  }
+
+  function safeImageUrl(value) {
+    var url = str(value);
+    return /^(https?:\/\/|assets\/)/i.test(url) ? url : "";
   }
 
   function str(value) {

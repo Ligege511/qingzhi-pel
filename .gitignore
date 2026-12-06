@@ -30,3 +30,6 @@ tools/_shots/
 .instagram_profile*/
 .kuaishou_cache/
 .kuaishou_profile*/
+
+# 本地素材归档（不发布、不提交）
+_archive/

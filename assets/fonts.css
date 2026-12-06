@@ -1,5 +1,5 @@
 /* 由 tools/build_fonts.py 生成，请勿手工编辑。
-   子集字符数：1952
+   子集字符数：1955
    新增记录后重跑 csv_to_records.py 会自动重建。 */
 
 @font-face {
@@ -27,6 +27,14 @@
 }
 
 @font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/inter-500.woff2") format("woff2");
+}
+
+@font-face {
   font-family: "Noto Sans SC";
   font-style: normal;
   font-weight: 200;
@@ -48,4 +56,12 @@
   font-weight: 400;
   font-display: swap;
   src: url("fonts/noto-sans-sc-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/noto-sans-sc-500.woff2") format("woff2");
 }

@@ -11,8 +11,8 @@
 
 当 records.csv 新增了生僻字时重跑一次即可（csv_to_records.py 会自动调用）。
 产物：
-    assets/fonts/inter-{200,300,400}.woff2
-    assets/fonts/noto-sans-sc-{200,300,400}.woff2
+    assets/fonts/inter-{200,300,400,500}.woff2
+    assets/fonts/noto-sans-sc-{200,300,400,500}.woff2
     assets/fonts.css
 """
 
@@ -31,8 +31,8 @@ OUT_DIR = ROOT / "assets" / "fonts"
 OUT_CSS = ROOT / "assets" / "fonts.css"
 CHARSET_STAMP = OUT_DIR / ".charset"
 
-# 北欧极简风只用极细字重：200（展示）/ 300（正文与标题）/ 400（小标签）
-WEIGHTS = (200, 300, 400)
+# 200（展示）/ 300（正文与标题）/ 400（小标签）/ 500（仅金色强调）
+WEIGHTS = (200, 300, 400, 500)
 WEIGHT_STAMP = "/".join(str(w) for w in WEIGHTS)
 
 UA = "Mozilla/5.0 (Windows NT 6.1; WOW64; rv:27.0) Gecko/20100101 Firefox/27.0"

@@ -1,19 +1,19 @@
 # 黑金 · Black Gold — 设计规范
 
-> 纯黑画布、单一金色强调、金色发丝线：克制到只剩名字、信息和一条线。
+> 暖炭画布、单一金色强调、金色发丝线：克制到只剩名字、信息和一条线。
 
 **Theme:** dark
 
-这套视觉只用两种材料：黑与金。没有渐变、没有光晕、没有多色叠加。层次由字号、留白、1px 金色发丝线和少量暖白文字承担。首屏把选手名放到最大，物料库回到安静、可长时间阅读的档案排版。
+这套视觉只用两种材料：暖炭黑与金。UI 不使用装饰性渐变、没有光晕、没有多色叠加；唯一例外是真实照片上的可读性遮罩。层次由字号、留白、1px 金色发丝线和少量暖白文字承担。首屏把选手名放到最大，物料库回到安静、可长时间阅读的档案排版。
 
 ## Colors
 
 | Name | Value | Token | Role |
 |---|---|---|---|
-| Black | `#0a0a0a` | `--bg` | 页面画布 |
-| Black Soft | `#0e0e0f` | `--bg-soft` | 物料库分区 |
-| Panel | `#111112` | `--panel` | 卡片 / 面板 |
-| Panel Strong | `#151516` | `--panel-strong` | hover 面板 |
+| Charcoal | `#141312` | `--bg` | 页面画布 |
+| Charcoal Soft | `#171513` | `--bg-soft` | 物料库分区 |
+| Panel | `#1b1916` | `--panel` | 卡片 / 面板 |
+| Panel Strong | `#221f1a` | `--panel-strong` | hover 面板 |
 | Gold | `#c9a96a` | `--gold` | 主强调、链接、焦点、按钮 |
 | Gold Bright | `#e2c78c` | `--gold-bright` | 选手名、按钮 hover |
 | Gold Deep | `#a8874a` | `--gold-deep` | 深金色点缀 |
@@ -21,24 +21,25 @@
 | Body | `#c7c2b8` | `--body` | 正文 |
 | Muted | `#938d82` | `--muted` | 元信息、标签 |
 | Faint | `#6b665d` | `--faint` | 装饰性弱信息 |
-| Line | `rgba(201,169,106,.16)` | `--line` | 1px 发丝线 |
-| Line Strong | `rgba(201,169,106,.32)` | `--line-2` | 卡片 / 激活边框 |
+| Line | `rgba(201,169,106,.18)` | `--line` | 1px 发丝线 |
+| Line Strong | `rgba(201,169,106,.36)` | `--line-2` | 卡片 / 激活边框 |
 
-**不使用渐变。** 所有强调色都是实色；层次只靠明度、字重、留白与 1px 线条。
+**UI 不使用装饰性渐变。** 所有强调色都是实色；层次只靠明度、字重、留白与 1px 线条。照片上的可读性遮罩允许使用渐变。
 
 ## Typography
 
 ### Inter + Noto Sans SC
 
-全站单一无衬线家族，字重只用 200 / 300 / 400。中文字体自托管，不请求外部域名；新增文案后重跑 `python tools/build_fonts.py`。
+全站单一无衬线家族，字重使用 200 / 300 / 400 / 500。500 只用于金色强调（导航、kicker、链接、激活筛选），正文继续 300 / 400。中文字体自托管，不请求外部域名；新增文案后重跑 `python tools/build_fonts.py`。
 
 | Role | Weight | Size | Line Height | Letter Spacing |
 |---|---|---|---|---|
-| Hero name | 200 | `clamp(96px, 17vw, 230px)` | 0.9 | -0.03em |
+| Hero name | 300 | `clamp(96px, 17vw, 230px)` | 0.9 | -0.03em |
 | Section title | 200 | `clamp(34px, 5vw, 64px)` | 1.12 | -0.02em |
 | Lead | 300 | `clamp(18px, 2.2vw, 25px)` | 1.7 | 0.01em |
 | Body | 300 | 15–16px | 1.9 | 0.01em |
 | Meta / label | 400 | 12px | 1.5 | 0.1–0.26em |
+| Gold label / link | 500 | 12–13px | 1.5 | 0.1–0.26em |
 
 ## Spacing & Layout
 
@@ -70,6 +71,14 @@
 
 三列：日期 / 标题与元信息 / 源链接。条目之间 1px 发丝线；hover 只出现一层极淡金色底，不做光效。
 
+### 选手资料
+
+关于区左栏内的 `dl`，行间 1px 发丝线；`dt` 12px muted，`dd` 14px 暖白并右对齐。只渲染有值的字段。
+
+### 重要荣誉
+
+独立区块，年份 / 赛事 / 结果三列；行间 1px 发丝线，结果用金色 500 字重。移动端结果换到第二行。
+
 ## Motion
 
 - 统一缓动：`cubic-bezier(.22,.61,.36,1)`
@@ -80,9 +89,10 @@
 
 ## Imagery
 
-- 首屏主视觉：`assets/hero-bg.svg`，纯黑底 + 金色透视网格、靶环、标尺与噪点。
-- 如需替换为 AI 生成图：把图片放到 `assets/hero.png`，在 `style.css` 的 `.hero-art` 背景中把 `hero-bg.svg` 换成 `hero.png` 即可。
-- 不使用真实选手肖像，除非获得本人或俱乐部授权。
+- 首屏主视觉：`assets/hero-qingzhi.webp`，青稚 PEL 夺冠庆祝照，人物靠右，照片做 8px 虚化（移动端 6px），左侧用暖炭灰遮罩保证文字可读。
+- 头像：`assets/avatar-qingzhi.webp`，44px 圆形，放在页头品牌位。
+- 原图保留在 `assets/photos/` 作为源文件；页面只加载 WebP 派生图。
+- 真实肖像的使用需取得本人或俱乐部许可，本次素材由站点维护者提供。
 
 ## Accessibility
 
@@ -98,11 +108,11 @@
 - 只用一个强调色：金
 - 用大字号和留白建立层级
 - 用 1px 金线分隔信息
-- 保持纯黑画布与暖白文字
+- 保持暖炭画布与暖白文字
 
 ### Don't
 
-- 不要使用渐变
+- 不要使用装饰性渐变（照片遮罩除外）
 - 不要加发光、霓虹或彩色光晕
 - 不要堆叠第二种强调色
 - 不要用重阴影模拟玻璃
@@ -112,12 +122,12 @@
 
 ```css
 :root {
-  --bg: #0a0a0a;
-  --bg-soft: #0e0e0f;
-  --panel: #111112;
-  --panel-strong: #151516;
-  --line: rgba(201, 169, 106, 0.16);
-  --line-2: rgba(201, 169, 106, 0.32);
+  --bg: #141312;
+  --bg-soft: #171513;
+  --panel: #1b1916;
+  --panel-strong: #221f1a;
+  --line: rgba(201, 169, 106, 0.18);
+  --line-2: rgba(201, 169, 106, 0.36);
   --ink: #f4f1ea;
   --body: #c7c2b8;
   --muted: #938d82;
@@ -126,6 +136,7 @@
   --gold-bright: #e2c78c;
   --gold-deep: #a8874a;
   --accent: #c9a96a;
+  --fw-medium: 500;
   --radius: 18px;
   --radius-sm: 12px;
   --radius-pill: 999px;

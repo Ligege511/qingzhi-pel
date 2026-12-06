@@ -4,9 +4,58 @@ window.PEL_DATA = {
   "player": {
     "name": "青稚",
     "team": "天霸",
-    "role": "自由人",
+    "role": "自由位",
     "bio": "天道酬勤，青云稚上",
-    "avatar": ""
+    "avatar": "assets/avatar-qingzhi.webp",
+    "realName": "张庆波",
+    "id": "Tianba·青稚",
+    "englishId": "Tianba·qzz",
+    "birthday": "2005-08-02",
+    "birthplace": "山东济宁",
+    "pet": "八月（猫猫）",
+    "fanName": "玉米青青",
+    "honors": [
+      {
+        "year": "2026",
+        "event": "EWC 世俱杯",
+        "result": "FMVP"
+      },
+      {
+        "year": "2026",
+        "event": "PMMI 澳邀赛",
+        "result": "季军 / FMVP"
+      },
+      {
+        "year": "2025",
+        "event": "PEL 刺激杯总决赛",
+        "result": "冠军 / FMVP"
+      },
+      {
+        "year": "2024",
+        "event": "EWC 沙特石油杯",
+        "result": "季军"
+      },
+      {
+        "year": "2024",
+        "event": "PEL 春季赛总决赛",
+        "result": "冠军 / FMVP"
+      },
+      {
+        "year": "2023",
+        "event": "PMPL 北美赛区春季赛",
+        "result": "MVP"
+      },
+      {
+        "year": "2023",
+        "event": "PMPL 美洲杯冠军赛",
+        "result": "亚军"
+      },
+      {
+        "year": "2022",
+        "event": "PMPL 美洲杯冠军赛",
+        "result": "季军"
+      }
+    ]
   },
   "meta": {
     "updated": "2026-12-06",

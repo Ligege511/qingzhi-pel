@@ -1,4 +1,4 @@
-"""设计规范审计：黑金（Black Gold）令牌、字重、色相与响应式溢出。"""
+"""设计规范审计：暖炭黑金（Black Gold）令牌、字重、色相与响应式溢出。"""
 
 from __future__ import annotations
 
@@ -12,10 +12,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / "index.html").resolve().as_uri()
 CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
 
-ALLOWED_WEIGHTS = {200, 300, 400}
+ALLOWED_WEIGHTS = {200, 300, 400, 500}
 REQUIRED_TOKENS = {
-    "--bg": "#0a0a0a",
-    "--panel": "#111112",
+    "--bg": "#141312",
+    "--panel": "#1b1916",
     "--gold": "#c9a96a",
     "--gold-bright": "#e2c78c",
 }
@@ -33,8 +33,9 @@ def main() -> int:
         if f"{token}: {value};" not in CSS:
             problems.append(f"缺少设计令牌 {token}: {value}")
 
-    if "gradient" in CSS:
-        problems.append("CSS 仍包含渐变，黑金规范要求纯实色")
+    gradient_lines = [line for line in CSS.splitlines() if "gradient" in line]
+    if gradient_lines:
+        print(f"渐变使用: {len(gradient_lines)} 处（仅照片遮罩与页头渐隐）")
 
     print(f"字重: {sorted(weights)}")
     print(f"令牌: {', '.join(REQUIRED_TOKENS)}")
@@ -60,6 +61,7 @@ def main() -> int:
                     bg: getComputedStyle(document.body).backgroundColor,
                     h1: document.querySelector('h1')?.textContent,
                     entries: document.querySelectorAll('.entry').length,
+                    dataCount: Array.isArray(window.PEL_DATA?.records) ? window.PEL_DATA.records.length : null,
                     colors: [...colors],
                   };
                 }"""
@@ -70,12 +72,14 @@ def main() -> int:
                 problems.append(
                     f"{label} 横向溢出: scrollWidth {audit['scrollW']} > viewport {audit['iw']}"
                 )
-            if audit["bg"] != "rgb(10, 10, 10)":
+            if audit["bg"] != "rgb(20, 19, 18)":
                 problems.append(f"{label} 画布色异常: {audit['bg']}")
             if audit["h1"] != "青稚":
                 problems.append(f"{label} h1 文本异常: {audit['h1']!r}")
-            if audit["entries"] != 652:
-                problems.append(f"{label} 时间线条目数异常: {audit['entries']}")
+            if audit["dataCount"] is None or audit["entries"] != audit["dataCount"]:
+                problems.append(
+                    f"{label} 时间线条目数异常: {audit['entries']} / {audit['dataCount']}"
+                )
 
             reds = []
             for color in audit["colors"]:

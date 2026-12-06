@@ -7,7 +7,7 @@
   var raw = Array.isArray(DATA.records) ? DATA.records : [];
 
   var TYPE_ORDER = ["赛事", "直播", "社媒发布", "采访", "活动", "其他"];
-  var PLATFORM_ORDER = ["抖音", "小红书", "微博", "B站", "快手", "虎牙", "斗鱼", "PEL 官方"];
+  var PLATFORM_ORDER = ["抖音", "小红书", "微博", "Instagram", "B站", "快手", "和平营地", "虎牙", "斗鱼", "PEL 官方"];
   var PLATFORM_ALIASES = {
     "抖音直播": "抖音",
     "抖音短视频": "抖音",
@@ -16,6 +16,13 @@
     weibo: "微博",
     red: "小红书",
     xiaohongshu: "小红书",
+    ins: "Instagram",
+    instagram: "Instagram",
+    ig: "Instagram",
+    kuaishou: "快手",
+    ks: "快手",
+    营地: "和平营地",
+    peacecamp: "和平营地",
     bilibili: "B站",
     哔哩哔哩: "B站",
     红薯: "小红书",

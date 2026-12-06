@@ -69,7 +69,7 @@ def main() -> int:
     errors: list[str] = []
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel="chrome")
         for name, w, h, dpr, ua in DEVICES:
             ctx = browser.new_context(
                 viewport={"width": w, "height": h},

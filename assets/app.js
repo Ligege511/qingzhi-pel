@@ -101,13 +101,13 @@
 
     var years = uniqueYears();
     var yearText = years.length
-      ? (years.length > 1 ? years[years.length - 1] + "–" + years[0] : String(years[0]))
+      ? (years.length > 1 ? years[0] + "–" + years[years.length - 1] : String(years[0]))
       : "—";
     var matchCount = records.filter(function (r) { return r.type === "赛事"; }).length;
     var updated = str(meta.updated) || (records[0] ? records[0].date.iso : "—");
 
     addFact("记录总数", records.length ? records.length + " 条" : "0 条");
-    addFact("赛事记录", matchCount + " 场");
+    addFact("赛事记录", matchCount ? matchCount + " 场" : "待补充");
     addFact("覆盖年份", yearText);
     addFact("最近更新", updated);
 

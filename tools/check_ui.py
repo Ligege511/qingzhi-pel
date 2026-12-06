@@ -57,7 +57,7 @@ def main() -> int:
     results = {}
 
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel="chrome")
         for w, h in VIEWPORTS:
             page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}") if m.type == "error" else None)

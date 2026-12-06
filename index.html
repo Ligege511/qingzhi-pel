@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>青稚 · PEL 选手档案</title>
-<meta name="description" content="PEL 选手青稚的赛事、直播与社交媒体动态归档，按时间顺序排列，每条附原始链接。" />
+<meta name="description" content="PEL 选手青稚的个人档案站：赛事、直播与社交媒体动态按时间归档，652 条记录全部指向原始来源。" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="青稚 · PEL 选手档案" />
 <meta property="og:title" content="青稚 · PEL 选手档案" />
-<meta property="og:description" content="PEL 选手青稚的赛事、直播与社交媒体动态归档，按时间顺序排列，每条附原始链接。" />
+<meta property="og:description" content="PEL 选手青稚的个人档案站：赛事、直播与社交媒体动态按时间归档，652 条记录全部指向原始来源。" />
 <meta property="og:url" content="https://ligege511.github.io/qingzhi-pel/" />
 <meta property="og:image" content="https://ligege511.github.io/qingzhi-pel/assets/og.png" />
 <meta property="og:image:width" content="1200" />
@@ -17,87 +17,174 @@
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="青稚 · PEL 选手档案" />
-<meta name="twitter:description" content="PEL 选手青稚的赛事、直播与社交媒体动态归档，按时间顺序排列，每条附原始链接。" />
+<meta name="twitter:description" content="PEL 选手青稚的个人档案站：赛事、直播与社交媒体动态按时间归档，652 条记录全部指向原始来源。" />
 <meta name="twitter:image" content="https://ligege511.github.io/qingzhi-pel/assets/og.png" />
-<meta name="theme-color" content="#f5f5f7" />
+<meta name="theme-color" content="#0a0a0a" />
 <link id="favicon" rel="icon" href="data:," />
 <link rel="stylesheet" href="assets/fonts.css" />
 <link rel="stylesheet" href="assets/style.css" />
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
+<div class="grain" aria-hidden="true"></div>
 <a class="skip-link" href="#main">跳到主要内容</a>
 
-<header class="site-header">
+<header class="site-header" id="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="#main">
+    <a class="brand" href="#top" aria-label="回到顶部">
       <span class="brand-mark" id="avatar" aria-hidden="true">青</span>
       <span class="brand-text">青稚 · 档案</span>
     </a>
-    <nav class="view-switch" id="view-switch" role="tablist" aria-label="视图切换">
-      <button type="button" role="tab" id="tab-timeline" data-view="timeline"
-              aria-selected="true" aria-controls="timeline" tabindex="0">时间线</button>
-      <button type="button" role="tab" id="tab-results" data-view="results"
-              aria-selected="false" aria-controls="results" tabindex="-1">赛事</button>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#archive">物料库</a>
+      <a href="#follow">关注</a>
     </nav>
+    <a class="nav-cta" href="https://weibo.com/7476539366" target="_blank" rel="noopener noreferrer">
+      微博
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9 8h7v7"></path></svg>
+    </a>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="shell hero" aria-labelledby="player-name">
-    <div class="hero-main">
-      <p class="eyebrow">PEL 选手档案</p>
-      <h1 id="player-name">青稚</h1>
-      <p class="hero-meta" id="player-meta">天霸 · 自由人</p>
-      <p class="hero-bio" id="player-bio">天道酬勤，青云稚上</p>
-    </div>
-    <dl class="facts" id="stats"></dl>
-  </section>
+  <section class="hero" id="top" aria-labelledby="player-name">
+    <div class="hero-art" aria-hidden="true"></div>
 
-  <section class="shell filters" aria-label="筛选与搜索">
-    <div class="filters-row">
-      <label class="search">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <circle cx="11" cy="11" r="6.5"></circle>
-          <path d="M16 16l4.5 4.5"></path>
-        </svg>
-        <input id="search" type="search" placeholder="搜索标题、赛事或平台" autocomplete="off" aria-label="搜索记录" />
-        <kbd aria-hidden="true">/</kbd>
-      </label>
-      <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+    <div class="shell hero-inner">
+      <div class="hero-content">
+        <p class="eyebrow reveal"><span class="status-dot" aria-hidden="true"></span>PEL · 天霸战队</p>
+        <p class="hero-en reveal" style="--delay: 60ms">QINGZHI — PLAYER ARCHIVE</p>
+        <h1 id="player-name" class="reveal" style="--delay: 120ms">青稚</h1>
+        <p class="hero-meta reveal" id="player-meta" style="--delay: 180ms">天霸 · 自由人</p>
+        <p class="hero-bio reveal" id="player-bio" style="--delay: 240ms">天道酬勤，青云稚上</p>
+        <div class="hero-actions reveal" style="--delay: 300ms">
+          <a class="btn btn-primary" href="#archive">
+            浏览物料库
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn btn-ghost" href="#about">了解选手</a>
+        </div>
+      </div>
+
+      <div class="hero-stats reveal" id="hero-stats" style="--delay: 380ms" aria-label="档案数据概览"></div>
     </div>
 
-    <div class="filter-lines">
-      <div class="filter-line" role="group" aria-label="按类型筛选">
-        <span class="filter-label">类型</span>
-        <div class="chips" id="type-filters"></div>
-      </div>
-      <div class="filter-line" role="group" aria-label="按平台筛选">
-        <span class="filter-label">平台</span>
-        <div class="chips" id="platform-filters"></div>
-      </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>SCROLL</span>
+      <i></i>
     </div>
   </section>
 
-  <section class="shell content">
-    <div class="content-grid">
-      <aside class="year-nav" id="year-jump" role="navigation" aria-label="按年份跳转"></aside>
-      <div class="content-main">
-        <div id="timeline" class="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="0"></div>
-        <div id="results" class="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0" hidden></div>
-        <p class="empty" id="empty" hidden></p>
+  <section class="section about" id="about" aria-labelledby="about-title">
+    <div class="shell section-grid">
+      <div class="section-side reveal">
+        <p class="kicker">01 / 关于</p>
+        <h2 id="about-title">把每一次出现<br />都留在档案里</h2>
+        <div class="tag-row" aria-label="选手标签">
+          <span>天霸</span>
+          <span>自由人</span>
+          <span>PEL</span>
+          <span>和平精英</span>
+        </div>
+      </div>
+
+      <div class="section-main reveal" style="--delay: 100ms">
+        <p class="lede">
+          这里是青稚的个人档案站。从 2021 年到今天，微博动态、直播与赛场片段被整理成一条可以检索的时间线。
+        </p>
+        <p class="muted-text">
+          每一条记录都保留原始链接，方便回到现场。赛事信息以官方公布为准，页面仍在持续补充，欢迎提供遗漏的物料。
+        </p>
+        <dl class="facts" id="stats"></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section archive" id="archive" aria-labelledby="archive-title">
+    <div class="shell">
+      <div class="archive-head">
+        <div class="reveal">
+          <p class="kicker">02 / 物料库</p>
+          <h2 id="archive-title">全部动态，一页检索</h2>
+        </div>
+        <div class="archive-tools reveal" style="--delay: 80ms">
+          <div class="view-switch" id="view-switch" role="tablist" aria-label="视图切换">
+            <button type="button" role="tab" id="tab-timeline" data-view="timeline"
+                    aria-selected="true" aria-controls="timeline" tabindex="0">时间线</button>
+            <button type="button" role="tab" id="tab-results" data-view="results"
+                    aria-selected="false" aria-controls="results" tabindex="-1">赛事</button>
+          </div>
+          <a class="download-link" href="data/records.csv" download>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"></path><path d="M8 10l4 4 4-4"></path><path d="M5 19h14"></path></svg>
+            下载 CSV
+          </a>
+        </div>
+      </div>
+
+      <div class="filters reveal" aria-label="筛选与搜索">
+        <div class="filters-row">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l4.5 4.5"></path>
+            </svg>
+            <input id="search" type="search" placeholder="搜索标题、赛事或平台" autocomplete="off" aria-label="搜索记录" />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="filter-lines">
+          <div class="filter-line" role="group" aria-label="按类型筛选">
+            <span class="filter-label">类型</span>
+            <div class="chips" id="type-filters"></div>
+          </div>
+          <div class="filter-line" role="group" aria-label="按平台筛选">
+            <span class="filter-label">平台</span>
+            <div class="chips" id="platform-filters"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <aside class="year-nav" id="year-jump" role="navigation" aria-label="按年份跳转"></aside>
+        <div class="content-main">
+          <div id="timeline" class="timeline" role="tabpanel" aria-labelledby="tab-timeline" tabindex="0"></div>
+          <div id="results" class="results" role="tabpanel" aria-labelledby="tab-results" tabindex="0" hidden></div>
+          <p class="empty" id="empty" hidden></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section follow" id="follow" aria-labelledby="follow-title">
+    <div class="shell follow-inner">
+      <div class="follow-copy reveal">
+        <p class="kicker">03 / 关注</p>
+        <h2 id="follow-title">下一场，继续见</h2>
+        <p class="muted-text">所有动态的原始出处都在这里。新物料会持续补进档案，欢迎一起完善。</p>
+      </div>
+
+      <div class="follow-links reveal" style="--delay: 100ms">
+        <a class="follow-card" href="https://weibo.com/7476539366" target="_blank" rel="noopener noreferrer">
+          <span class="follow-icon" aria-hidden="true">微</span>
+          <span class="follow-text">
+            <strong>微博 · 天霸青稚</strong>
+            <small id="follow-count">652 条动态的原始出处</small>
+          </span>
+          <span class="follow-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8"></path><path d="M9 8h7v7"></path></svg>
+          </span>
+        </a>
+        <p class="follow-note">抖音 / 小红书 / B站 等平台的官方账号尚待补充，欢迎提供线索。</p>
       </div>
     </div>
   </section>
 
 </main>
-
-<button type="button" class="to-top" id="to-top" hidden aria-label="回到顶部">
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>
-  </svg>
-</button>
 
 <footer class="site-footer">
   <div class="shell footer-inner">
@@ -106,7 +193,14 @@
   </div>
 </footer>
 
+<button type="button" class="to-top" id="to-top" hidden aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 19V5"></path><path d="M5 12l7-7 7 7"></path>
+  </svg>
+</button>
+
 <script src="data/records.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/site.js"></script>
 </body>
 </html>

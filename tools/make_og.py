@@ -1,13 +1,8 @@
-"""生成社交分享图 assets/og.png（1200×630）。
-
-用站点自托管的 woff2 子集转成 TTF 渲染，保证与页面视觉一致。
-选手名或简介改动后重新运行本脚本即可。
-"""
+"""生成社交分享图 assets/og.png（1200×630），黑金极简版。"""
 
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 from pathlib import Path
 
@@ -19,19 +14,15 @@ FONT_DIR = ROOT / "assets" / "fonts"
 OUT = ROOT / "assets" / "og.png"
 
 W, H = 1200, 630
-INK = (29, 29, 31)          # --color-ink
-BODY = (61, 61, 61)         # --color-body
-MUTED = (110, 110, 115)     # --color-muted
-HAIRLINE = (225, 225, 227)  # rgba(0,0,0,.16) 叠在浅灰画布上的实色近似
-BG = (245, 245, 247)        # --color-canvas
-PAD = 96
+PAD = 88
 
-# 纵向节奏（8pt 体系）
-NAME_Y = 196
-META_Y = 400
-BIO_Y = 458
-RULE_Y = 512
-FOOT_Y = 528
+BG = (10, 10, 10)
+INK = (244, 241, 234)
+BODY = (199, 194, 184)
+MUTED = (147, 141, 130)
+GOLD = (201, 169, 106)
+GOLD_BRIGHT = (226, 199, 140)
+LINE = (61, 54, 42)
 
 
 def woff2_to_ttf(src: Path, dst: Path) -> Path:
@@ -48,15 +39,6 @@ def load_font(name: str, size: int, tmp: Path) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(ttf), size)
 
 
-def tracked(draw: ImageDraw.ImageDraw, xy, text, font, fill, tracking: float):
-    """逐字绘制以模拟 letter-spacing（PIL 不直接支持）。"""
-    x, y = xy
-    for ch in text:
-        draw.text((x, y), ch, font=font, fill=fill)
-        x += draw.textlength(ch, font=font) + tracking
-    return x
-
-
 def main() -> int:
     player = json.loads((ROOT / "data" / "player.json").read_text(encoding="utf-8"))
     name = player.get("name") or "选手"
@@ -67,43 +49,55 @@ def main() -> int:
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img)
 
+    # 右侧靶环（金线，无渐变）
+    for rx, ry, alpha in ((400, 112, 26), (286, 80, 20), (170, 46, 15)):
+        draw.ellipse(
+            [1010 - rx, 430 - ry, 1010 + rx, 430 + ry],
+            outline=(*GOLD, alpha),
+            width=1,
+        )
+
+    # 底边一条极淡金线
+    draw.line([(0, 618), (W, 618)], fill=(201, 169, 106, 10), width=1)
+
+    # 噪点
+    noise = Image.effect_noise((W, H), 22).convert("L")
+    noise_rgba = Image.new("RGBA", (W, H), (255, 255, 255, 0))
+    noise_rgba.putalpha(noise.point(lambda v: int(v * 0.05)))
+    img = Image.alpha_composite(img.convert("RGBA"), noise_rgba).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
-        noto300 = load_font("noto-sans-sc-300.woff2", 124, tmp)
-        noto300b = load_font("noto-sans-sc-300.woff2", 30, tmp)
-        noto400 = load_font("noto-sans-sc-400.woff2", 34, tmp)
-        noto400s = load_font("noto-sans-sc-400.woff2", 28, tmp)
-        inter300 = load_font("inter-300.woff2", 26, tmp)
+        name_font = load_font("noto-sans-sc-200.woff2", 208, tmp)
+        label_font = load_font("noto-sans-sc-400.woff2", 20, tmp)
+        meta_font = load_font("noto-sans-sc-300.woff2", 34, tmp)
+        bio_font = load_font("noto-sans-sc-300.woff2", 26, tmp)
+        foot_font = load_font("inter-400.woff2", 20, tmp)
 
-        # 顶部：细横线 + 标签
-        draw.rectangle([PAD, PAD, PAD + 40, PAD + 2], fill=INK)
-        tracked(draw, (PAD, PAD + 24), "PEL 选手档案", noto300b, MUTED, 3)
+        # 顶部标签
+        draw.rectangle([PAD, PAD, PAD + 34, PAD + 2], fill=GOLD)
+        draw.text((PAD, PAD + 20), "PEL 选手档案", font=label_font, fill=GOLD)
 
-        # 姓名
-        draw.text((PAD - 4, NAME_Y), name, font=noto300, fill=INK)
+        # 姓名（纯金色，无渐变）
+        draw.text((PAD - 6, 166), name, font=name_font, fill=GOLD_BRIGHT)
 
         # 战队 · 位置
         meta = " · ".join(p for p in (team, role) if p)
         if meta:
-            draw.text((PAD, META_Y), meta, font=noto400, fill=BODY)
+            draw.text((PAD, 420), meta, font=meta_font, fill=INK)
 
         # 简介
         if bio:
-            draw.text((PAD, BIO_Y), bio, font=noto400s, fill=MUTED)
+            draw.text((PAD, 474), bio, font=bio_font, fill=MUTED)
 
-        # 底部发丝线 + 域名
-        draw.rectangle([PAD, RULE_Y, W - PAD, RULE_Y + 1], fill=HAIRLINE)
-        draw.text(
-            (PAD, FOOT_Y),
-            "ligege511.github.io/qingzhi-pel",
-            font=inter300,
-            fill=MUTED,
-        )
+        # 底部分隔线与域名
+        draw.line([(PAD, 548), (W - PAD, 548)], fill=LINE, width=1)
+        draw.text((PAD, 568), "ligege511.github.io/qingzhi-pel", font=foot_font, fill=MUTED)
 
-        # 右下角：三类内容来源
         tags = "赛事   直播   社媒"
-        tw = draw.textlength(tags, font=noto400s)
-        draw.text((W - PAD - tw, FOOT_Y + 2), tags, font=noto400s, fill=MUTED)
+        tw = draw.textlength(tags, font=label_font)
+        draw.text((W - PAD - tw, 568), tags, font=label_font, fill=BODY)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img.save(OUT, "PNG", optimize=True)

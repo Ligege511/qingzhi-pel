@@ -9,7 +9,7 @@ window.PEL_DATA = {
     "avatar": ""
   },
   "meta": {
-    "updated": "2026-12-02",
+    "updated": "2026-12-06",
     "total": 652,
     "firstDate": "2021-08-06",
     "lastDate": "2026-12-01"

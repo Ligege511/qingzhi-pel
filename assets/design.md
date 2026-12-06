@@ -1,234 +1,135 @@
-# 北欧极简风 — 风格参考
+# 黑金 · Black Gold — 设计规范
 
-> 暖灰白、细线条、极慢的过渡：把「安静」做成可测量的参数。
+> 纯黑画布、单一金色强调、金色发丝线：克制到只剩名字、信息和一条线。
 
-**Theme:** light
+**Theme:** dark
 
-北欧极简风来自 Hygge 的生活观：少、慢、暖。它的所有参数都比常规更收敛——字重只用 200 与 300，圆角只有 2px，边框是 1px 的 30% 透明度，过渡长达 700ms 且必须 ease-in-out。交互刻意做得极轻：hover 只让边框从 30% 变到 80%，按下只改明暗，绝不位移、绝不弹跳。留白不是装饰而是结构，元素之间至少 40px。配色是暖灰白加木色、苔绿与灰蓝，饱和度全部压在 30% 以下。
+这套视觉只用两种材料：黑与金。没有渐变、没有光晕、没有多色叠加。层次由字号、留白、1px 金色发丝线和少量暖白文字承担。首屏把选手名放到最大，物料库回到安静、可长时间阅读的档案排版。
 
 ## Colors
 
 | Name | Value | Token | Role |
 |---|---|---|---|
-| Charcoal | `#3d3d3d` | `--color-charcoal` | 标题与主按钮底。深而不黑，长看柔和。 |
-| Warm White | `#f5f0eb` | `--color-warm-white` | 页面画布。带木质暖调的米白，比冷白更接近室内墙色。 |
-| Wood | `#a89279` | `--color-wood` | 次级文字与装饰。像浅橡木的色调，是这套风格的温度来源。 |
-| Moss | `#5a7a6b` | `--color-moss` | hover 高亮与成功状态，取自室内植物的绿。 |
-| Grey Blue | `#7ba0b8` | `--color-grey-blue` | 链接与冷色平衡，用在需要后退的信息上。 |
-| Sand | `#c9a88c` | `--color-sand` | 分隔线与图块底，用于在不引入对比的前提下分区。 |
+| Black | `#0a0a0a` | `--bg` | 页面画布 |
+| Black Soft | `#0e0e0f` | `--bg-soft` | 物料库分区 |
+| Panel | `#111112` | `--panel` | 卡片 / 面板 |
+| Panel Strong | `#151516` | `--panel-strong` | hover 面板 |
+| Gold | `#c9a96a` | `--gold` | 主强调、链接、焦点、按钮 |
+| Gold Bright | `#e2c78c` | `--gold-bright` | 选手名、按钮 hover |
+| Gold Deep | `#a8874a` | `--gold-deep` | 深金色点缀 |
+| Ink | `#f4f1ea` | `--ink` | 标题与主要文字 |
+| Body | `#c7c2b8` | `--body` | 正文 |
+| Muted | `#938d82` | `--muted` | 元信息、标签 |
+| Faint | `#6b665d` | `--faint` | 装饰性弱信息 |
+| Line | `rgba(201,169,106,.16)` | `--line` | 1px 发丝线 |
+| Line Strong | `rgba(201,169,106,.32)` | `--line-2` | 卡片 / 激活边框 |
+
+**不使用渐变。** 所有强调色都是实色；层次只靠明度、字重、留白与 1px 线条。
 
 ## Typography
 
-### Inter — 全站唯一字体，只用极细的 200 与 300。行高 1.8，字距略放开，让文字也「呼吸」。
+### Inter + Noto Sans SC
 
-- **Substitute:** 'Helvetica Neue', system-ui, sans-serif
-- **Weights:** 200, 300, 400
-- **Sizes:** 12, 14, 16, 20, 26, 34
-- **Line height:** 1.2 (display), 1.35 (headings), 1.8 (body)
-- **Letter spacing:** 0.01em on display, 0.12em on uppercase labels
+全站单一无衬线家族，字重只用 200 / 300 / 400。中文字体自托管，不请求外部域名；新增文案后重跑 `python tools/build_fonts.py`。
 
-### Type Scale
-
-| Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
-|---|---|---|---|---|---|---|
-| display | — | 300 | 34px | 1.2 | 0.01em | `--text-display` |
-| heading | — | 300 | 26px | 1.3 | — | `--text-heading` |
-| subheading | — | 400 | 20px | 1.4 | — | `--text-subheading` |
-| body-lg | — | 300 | 16px | 1.8 | — | `--text-body-lg` |
-| body | — | 300 | 14px | 1.8 | — | `--text-body` |
-| label | — | 400 | 12px | 1.5 | 0.12em | `--text-label` |
+| Role | Weight | Size | Line Height | Letter Spacing |
+|---|---|---|---|---|
+| Hero name | 200 | `clamp(96px, 17vw, 230px)` | 0.9 | -0.03em |
+| Section title | 200 | `clamp(34px, 5vw, 64px)` | 1.12 | -0.02em |
+| Lead | 300 | `clamp(18px, 2.2vw, 25px)` | 1.7 | 0.01em |
+| Body | 300 | 15–16px | 1.9 | 0.01em |
+| Meta / label | 400 | 12px | 1.5 | 0.1–0.26em |
 
 ## Spacing & Layout
 
-**Base unit:** 8px
-**Density:** airy
-
-### Spacing Scale
-
-| Name | Value | Token |
-|---|---|---|
-| 8 | 8px | `--spacing-8` |
-| 16 | 16px | `--spacing-16` |
-| 24 | 24px | `--spacing-24` |
-| 40 | 40px | `--spacing-40` |
-| 56 | 56px | `--spacing-56` |
-| 80 | 80px | `--spacing-80` |
-| 120 | 120px | `--spacing-120` |
-| 160 | 160px | `--spacing-160` |
-
-### Border Radius
-
-| Element | Value |
-|---|---|
-| cards | 2px |
-| buttons | 2px |
-| inputs | 2px |
-
-- **Page max-width:** 1040px
-- **Section gap:** 160px
-- **Card padding:** 40px
-- **Element gap:** 40px
+- 页面最大宽度：`1200px`
+- 容器左右留白：`clamp(20px, 5vw, 56px)`
+- 区块上下间距：`clamp(88px, 12vw, 160px)`
+- 卡片间距：`14–24px`
+- 圆角：卡片 `18px`、小卡 `12px`、按钮 / 筛选 `999px`
 
 ## Components
 
-### Quiet Button
+### 主按钮
 
-**Role:** 主行动按钮
+实色金 `--gold` 填充，黑字 `#0a0a0a`，胶囊圆角。hover 只把填充换成 `--gold-bright`，不加光晕、不位移。
 
-炭灰填充、暖白文字、2px 圆角、无描边、无阴影。14px/300、0.12em 字距、padding 14px 40px。hover 时填充转苔绿并把亮度降 5%；按下只把填充再压暗一档，绝无缩放与位移。过渡 700ms ease-in-out，这是整套风格的节奏基准。
+### 幽灵按钮
 
-- **Sizes:** padding 14px 40px; label 14px
-- **States:** hover: moss fill, brightness 95%; active: darker fill only
+透明底、1px `--line-2` 描边、暖白字。hover 时描边转金、底色出现极淡金色。
 
-### Hygge Card
+### 筛选 Chip
 
-**Role:** 内容卡与图块
+胶囊形，1px 发丝描边；`aria-pressed="true"` 时底色 `rgba(201,169,106,.12)`、文字转 Gold。
 
-白 60% 填充、2px 圆角、1px 沙 30% 描边、内边距 40px，无阴影。标题 26px/300 炭灰，正文 14px/300 木色。hover 时描边升到 80%、底色微亮、标题转苔绿，全部在 700ms 内完成。
+### 面板
 
-### Line Input
+实色 `--panel` + 1px `--line` + 18px 圆角，无阴影。hover 只提升到 `--panel-strong` 与 `--line-2`。
 
-**Role:** 表单输入
+### 档案条目
 
-透明底、仅底部 1px 沙 40% 描边、无左右边框、2px 圆角、padding 8px 0、14px/300 字。聚焦时底线转苔绿、宽度不变，不加外环。
+三列：日期 / 标题与元信息 / 源链接。条目之间 1px 发丝线；hover 只出现一层极淡金色底，不做光效。
 
-### Breathing Section
+## Motion
 
-**Role:** 区块容器
+- 统一缓动：`cubic-bezier(.22,.61,.36,1)`
+- 常规过渡：`600ms`
+- 首屏入场：900ms，逐项延迟 60–380ms
+- 无旋转、无漂移、无脉冲光效
+- 所有动画在 `prefers-reduced-motion: reduce` 下关闭
 
-区块之间 160px 间距，标题与内容之间 40px，内容最大行宽 34em。区块间只用 1px 沙 30% 的分隔线，或干脆靠留白分隔。禁止把两个高对比元素并排。
+## Imagery
+
+- 首屏主视觉：`assets/hero-bg.svg`，纯黑底 + 金色透视网格、靶环、标尺与噪点。
+- 如需替换为 AI 生成图：把图片放到 `assets/hero.png`，在 `style.css` 的 `.hero-art` 背景中把 `hero-bg.svg` 换成 `hero.png` 即可。
+- 不使用真实选手肖像，除非获得本人或俱乐部授权。
+
+## Accessibility
+
+- 正文与画布保持 7:1 以上对比度；次要与画布保持 4.5:1 以上。
+- 所有交互热区不小于 44px。
+- 键盘焦点使用 2px Gold 轮廓。
+- 搜索数量通过 `aria-live="polite"` 播报。
 
 ## Do's and Don'ts
 
 ### Do
 
-- 字重只用 200 与 300
-- 过渡 700ms ease-in-out
-- 圆角 2px，近乎直角
-- hover 只改边框与底色
-- 元素间距至少 40px
-- 饱和度全部压在 30% 以下
+- 只用一个强调色：金
+- 用大字号和留白建立层级
+- 用 1px 金线分隔信息
+- 保持纯黑画布与暖白文字
 
 ### Don't
 
-- 不要用高饱和鲜艳色
-- 不要用粗边框与强阴影
-- 不要密集排列元素
-- 不要用装饰字体或超大字号
-- 不要用弹跳或快速缩放
-- 不要给按下加强烈反馈
-
-## Surfaces
-
-| Level | Name | Value | Purpose |
-|---|---|---|---|
-| 0 | Warm White | `#f5f0eb` | 页面画布 |
-| 1 | Soft White | `rgba(255,255,255,0.60)` | 卡片 |
-
-## Elevation
-
-- **None:** `none — a 1px border at 30% does the work`
-- **Hover border:** `1px solid rgba(212,205,197,0.80)`
-
-## Imagery
-
-自然光下的室内摄影：木质家具、亚麻织物、绿植、陶器。低饱和、暖调、大量留白。不使用高对比、冷光与装饰插画。
-
-## Layout
-
-上限 1040px、容器内边距 40px，区块间距 160px。单栏或非对称两栏（5:7），留白占页面一半以上。元素之间至少 40px，宁可减少模块也不压缩间距。
-
-## Agent Prompt Guide
-
-### Implementation Contract
-
-- 以用户请求中的页面、用户任务和真实内容为依据，只实施指定范围；标明缺失的业务信息，不编造数据或能力。
-- 先检查现有项目、技术栈与组件；沿用项目结构、路由和依赖，复用已有组件，不重建未要求的页面或功能。
-- 沿用项目断点，调整窄屏与桌面的网格和留白；保留信息层级，避免意外横向溢出。
-- 对本次涉及的交互，处理键盘焦点与减少动态效果；补齐适用的禁用、加载、空内容与错误状态。
-- 完成后按项目现有脚本检查，仅报告实际运行的测试与视觉检查，并列出未验证项。
-
-QUICK COLOR REFERENCE:
-
-- text: `#3d3d3d`
-- background: `#f5f0eb`
-- card: `rgba(255,255,255,0.60)`
-- accent: `#5a7a6b`
-- wood: `#a89279`
-- border: `rgba(212,205,197,0.40)`
-
-EXAMPLE COMPONENT PROMPTS:
-
-1. 做一个北欧极简卡片：背景 rgba(255,255,255,0.6)、2px 圆角、1px rgba(212,205,197,0.3) 描边、内边距 40px、无阴影。标题 26px/300 #3d3d3d，正文 14px/300 #a89279、行高 1.8。hover 时描边升到 rgba(212,205,197,0.8)、标题转 #5a7a6b，transition 700ms ease-in-out。页面底色 #f5f0eb。
-
-## Similar Brands
-
-- **Notion Style** — 同样低刺激，但 Notion 是文档密度，北欧是留白密度
-- **Wabi-Sabi** — 同属自然克制的东方版本，但那边更强调残缺与时间
+- 不要使用渐变
+- 不要加发光、霓虹或彩色光晕
+- 不要堆叠第二种强调色
+- 不要用重阴影模拟玻璃
+- 不要使用未授权的真实肖像或赛事素材
 
 ## Quick Start
 
 ```css
-
 :root {
-  /* Colors */
-  --color-charcoal: #3d3d3d;
-  --color-warm-white: #f5f0eb;
-  --color-wood: #a89279;
-  --color-moss: #5a7a6b;
-  --color-grey-blue: #7ba0b8;
-  --color-sand: #c9a88c;
-
-  /* Typography — Font Families */
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* Typography — Scale */
-  --text-display: 34px;
-  --leading-display: 1.2;
-  --tracking-display: 0.01em;
-  --text-heading: 26px;
-  --leading-heading: 1.3;
-  --text-subheading: 20px;
-  --leading-subheading: 1.4;
-  --text-body-lg: 16px;
-  --leading-body-lg: 1.8;
-  --text-body: 14px;
-  --leading-body: 1.8;
-  --text-label: 12px;
-  --leading-label: 1.5;
-  --tracking-label: 0.12em;
-
-  /* Typography — Weights */
-  --font-weight-extralight: 200;
-  --font-weight-light: 300;
-  --font-weight-regular: 400;
-
-  /* Spacing */
-  --spacing-unit: 8px;
-  --spacing-8: 8px;
-  --spacing-16: 16px;
-  --spacing-24: 24px;
-  --spacing-40: 40px;
-  --spacing-56: 56px;
-  --spacing-80: 80px;
-  --spacing-120: 120px;
-  --spacing-160: 160px;
-
-  /* Layout */
-  --page-max-width: 1040px;
-  --section-gap: 160px;
-  --card-padding: 40px;
-  --element-gap: 40px;
-  --density: airy;
-
-  /* Border Radius */
-  --radius-cards: 2px;
-  --radius-buttons: 2px;
-  --radius-inputs: 2px;
-
-  /* Surfaces */
-  --surface-warm-white: #f5f0eb;
-  --surface-soft-white: rgba(255,255,255,0.60);
+  --bg: #0a0a0a;
+  --bg-soft: #0e0e0f;
+  --panel: #111112;
+  --panel-strong: #151516;
+  --line: rgba(201, 169, 106, 0.16);
+  --line-2: rgba(201, 169, 106, 0.32);
+  --ink: #f4f1ea;
+  --body: #c7c2b8;
+  --muted: #938d82;
+  --faint: #6b665d;
+  --gold: #c9a96a;
+  --gold-bright: #e2c78c;
+  --gold-deep: #a8874a;
+  --accent: #c9a96a;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t: 600ms;
 }
-
 ```

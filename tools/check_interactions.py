@@ -24,7 +24,7 @@ def count_entries(page) -> int:
 
 def main() -> int:
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel="chrome")
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         errs: list[str] = []
         page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)

@@ -46,6 +46,7 @@ CSS_API = (
 SOURCES = [  # 用来收集字符的文件
     ROOT / "index.html",
     ROOT / "assets" / "app.js",
+    ROOT / "assets" / "site.js",
     ROOT / "data" / "records.js",
     ROOT / "data" / "player.json",
 ]

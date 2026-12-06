@@ -1,4 +1,4 @@
-"""设计规范审计：字重、字号、圆角、过渡时长、颜色数量、阴影。"""
+"""设计规范审计：黑金（Black Gold）令牌、字重、色相与响应式溢出。"""
 
 from __future__ import annotations
 
@@ -13,107 +13,100 @@ URL = (ROOT / "index.html").resolve().as_uri()
 CSS = (ROOT / "assets" / "style.css").read_text(encoding="utf-8")
 
 ALLOWED_WEIGHTS = {200, 300, 400}
-ALLOWED_SIZES = {12, 14, 16, 20, 26, 28, 34, 40, 48}
+REQUIRED_TOKENS = {
+    "--bg": "#0a0a0a",
+    "--panel": "#111112",
+    "--gold": "#c9a96a",
+    "--gold-bright": "#e2c78c",
+}
 
 
 def main() -> int:
     problems: list[str] = []
 
-    # --- 静态检查 CSS ---
     weights = {int(w) for w in re.findall(r"font-weight:\s*(\d+)", CSS)}
     stray = weights - ALLOWED_WEIGHTS
     if stray:
         problems.append(f"CSS 出现非规范字重: {sorted(stray)}")
 
-    sizes = {int(s) for s in re.findall(r"font-size:\s*(\d+)px", CSS)}
-    stray_sizes = sizes - ALLOWED_SIZES
-    if stray_sizes:
-        problems.append(f"CSS 出现非阶梯字号: {sorted(stray_sizes)}")
+    for token, value in REQUIRED_TOKENS.items():
+        if f"{token}: {value};" not in CSS:
+            problems.append(f"缺少设计令牌 {token}: {value}")
 
-    radii = {r for r in re.findall(r"border-radius:\s*([^;]+);", CSS)}
-    print("border-radius 取值:", sorted(radii))
-    if radii - {"var(--radius)", "1px"}:
-        problems.append(f"出现非 2px 圆角: {radii - {'var(--radius)', '1px'}}")
+    if "gradient" in CSS:
+        problems.append("CSS 仍包含渐变，黑金规范要求纯实色")
 
-    transitions = set(re.findall(r"transition:\s*([^;]+);", CSS))
-    # 所有过渡都应走 var(--t)（=700ms）或 none
-    bad_transitions = [
-        t for t in transitions
-        if "none" not in t and "var(--t)" not in t
-    ]
-    if bad_transitions:
-        problems.append(f"未走统一时长的过渡: {bad_transitions}")
-    t_value = re.search(r"--t:\s*([^;]+);", CSS).group(1).strip()
-    print(f"过渡声明 {len(transitions)} 条，均引用 var(--t)={t_value}")
+    print(f"字重: {sorted(weights)}")
+    print(f"令牌: {', '.join(REQUIRED_TOKENS)}")
 
-    shadows = set(re.findall(r"box-shadow:\s*([^;]+);", CSS))
-    print("box-shadow 取值:", sorted(shadows) or "无")
-
-    # --- 运行时检查 ---
     with sync_playwright() as p:
-        browser = p.chromium.launch()
-        page = browser.new_page(viewport={"width": 1440, "height": 900})
-        page.goto(URL)
-        page.wait_for_selector(".entry")
+        browser = p.chromium.launch(channel="chrome")
+        for width, height in [(1440, 900), (768, 1024), (390, 844)]:
+            page = browser.new_page(viewport={"width": width, "height": height})
+            page.emulate_media(reduced_motion="reduce")
+            page.goto(URL, wait_until="networkidle")
+            page.wait_for_selector(".entry")
 
-        audit = page.evaluate(
-            """() => {
-          const seen = { weights: new Set(), sizes: new Set(), colors: new Set(),
-                         radii: new Set(), bg: new Set(), shadows: new Set() };
-          document.querySelectorAll('body *').forEach(el => {
-            const s = getComputedStyle(el);
-            if (!el.textContent.trim()) return;
-            seen.weights.add(s.fontWeight);
-            seen.sizes.add(s.fontSize);
-            seen.colors.add(s.color);
-            if (s.borderRadius !== '0px') seen.radii.add(s.borderRadius);
-            if (s.boxShadow !== 'none') seen.shadows.add(s.boxShadow);
-          });
-          seen.bg.add(getComputedStyle(document.body).backgroundColor);
-          const toArr = o => Object.fromEntries(
-            Object.entries(o).map(([k, v]) => [k, [...v].sort()]));
-          return toArr(seen);
-        }"""
-        )
-        print(json.dumps(audit, ensure_ascii=False, indent=2))
+            audit = page.evaluate(
+                """() => {
+                  const colors = new Set();
+                  document.querySelectorAll('body *').forEach(el => {
+                    if (!el.textContent.trim()) return;
+                    colors.add(getComputedStyle(el).color);
+                  });
+                  return {
+                    iw: window.innerWidth,
+                    scrollW: document.documentElement.scrollWidth,
+                    bg: getComputedStyle(document.body).backgroundColor,
+                    h1: document.querySelector('h1')?.textContent,
+                    entries: document.querySelectorAll('.entry').length,
+                    colors: [...colors],
+                  };
+                }"""
+            )
 
-        rt_weights = {int(w) for w in audit["weights"]}
-        stray = rt_weights - ALLOWED_WEIGHTS
-        if stray:
-            problems.append(f"运行时出现非规范字重: {sorted(stray)}")
+            label = f"{width}px"
+            if audit["scrollW"] > audit["iw"] + 1:
+                problems.append(
+                    f"{label} 横向溢出: scrollWidth {audit['scrollW']} > viewport {audit['iw']}"
+                )
+            if audit["bg"] != "rgb(10, 10, 10)":
+                problems.append(f"{label} 画布色异常: {audit['bg']}")
+            if audit["h1"] != "青稚":
+                problems.append(f"{label} h1 文本异常: {audit['h1']!r}")
+            if audit["entries"] != 652:
+                problems.append(f"{label} 时间线条目数异常: {audit['entries']}")
 
-        rt_sizes = {int(s.replace("px", "")) for s in audit["sizes"]}
-        stray = rt_sizes - ALLOWED_SIZES
-        if stray:
-            problems.append(f"运行时出现非阶梯字号: {sorted(stray)}")
+            reds = []
+            for color in audit["colors"]:
+                nums = [int(v) for v in re.findall(r"\d+", color)[:3]]
+                # 只拦截真正的高饱和红/洋红；暖金色 (201,169,106) 不算
+                if len(nums) == 3 and nums[0] > 180 and nums[1] < 130 and nums[2] < 130:
+                    reds.append(color)
+            if reds:
+                problems.append(f"{label} 出现高饱和红/洋红色文字: {reds}")
 
-        if audit["shadows"]:
-            problems.append(f"出现阴影: {audit['shadows']}")
-
-        # 前端色值只应来自设计色板
-        # 纯中性单色：只允许灰阶，任何有色彩倾向的值都应报出
-        palette = {
-            "rgb(29, 29, 31)", "rgb(61, 61, 61)", "rgb(110, 110, 115)",
-            "rgb(134, 134, 139)", "rgb(245, 245, 247)", "rgb(255, 255, 255)",
-        }
-        extra = {c for c in audit["colors"] if c not in palette}
-        if extra:
-            problems.append(f"出现色板外文字色: {sorted(extra)}")
-
-        # 断言真的是中性色：R/G/B 三分量极差 <= 8
-        for c in audit["colors"]:
-            nums = [int(v) for v in re.findall(r"\d+", c)[:3]]
-            if nums and max(nums) - min(nums) > 8:
-                problems.append(f"非中性色（通道极差 {max(nums) - min(nums)}）: {c}")
+            print(
+                json.dumps(
+                    {
+                        "viewport": label,
+                        "scrollWidth": audit["scrollW"],
+                        "entries": audit["entries"],
+                        "textColors": len(audit["colors"]),
+                    },
+                    ensure_ascii=False,
+                )
+            )
+            page.close()
 
         browser.close()
 
     print("\n--- 审计结论 ---")
     if problems:
         for item in problems:
-            print("  ✗ " + item)
+            print("  FAIL " + item)
         return 1
-    print("  ✓ 字重 / 字号 / 圆角 / 过渡 / 阴影 / 色板 均符合规范")
+    print("  OK 令牌 / 字重 / 画布 / 色相 / 三档响应式 均通过")
     return 0
 
 

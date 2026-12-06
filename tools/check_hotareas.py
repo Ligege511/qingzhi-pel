@@ -90,7 +90,7 @@ def audit(page, label: str, results: dict) -> None:
                   f"  热区 {r['hotW']}×{r['hotH']}")
         if len(rows) > 6:
             print(f"    … 其余 {len(rows) - 6} 个")
-        print(f"    热区最小高度: {worst}px {'✓' if worst >= TARGET else '✗ 未达 44px'}")
+        print(f"    热区最小高度: {worst}px {'OK' if worst >= TARGET else 'FAIL 未达 44px'}")
         results.setdefault(label, {})[sel] = {
             "count": len(rows),
             "minHotH": worst,
@@ -104,7 +104,7 @@ def audit(page, label: str, results: dict) -> None:
 def main() -> int:
     results: dict = {}
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(channel="chrome")
         cases = [
             ("本地 375 (iPhone SE)", LOCAL, 375, 667, True),
             ("本地 390 (iPhone 12)", LOCAL, 390, 844, True),
@@ -124,9 +124,9 @@ def main() -> int:
     failed = [(k, s, v) for k, d in results.items() for s, v in d.items() if not v["pass"]]
     if failed:
         for k, s, v in failed:
-            print(f"  ✗ {k} / {s}: 热区高度 {v['minHotH']}px < {TARGET}px")
+            print(f"  FAIL {k} / {s}: 热区高度 {v['minHotH']}px < {TARGET}px")
         return 1
-    print(f"  ✓ 全部热区高度 >= {TARGET}px")
+    print(f"  OK 全部热区高度 >= {TARGET}px")
     return 0
 
 

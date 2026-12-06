@@ -57,55 +57,35 @@
 
 ## 界面规范
 
-风格：**北欧极简（Hygge Minimal）· 纯中性单色** —— 浅灰画布、中性灰阶、发丝线、极慢过渡。
+风格：**黑金（Black Gold）** —— 纯黑画布、单一金色强调、金色发丝线、无渐变。
 规格来源见 `assets/design.md`。改样式时沿用 `assets/style.css` 顶部的令牌，不要在组件里写死数值。
 
 | 项目 | 取值 |
 | --- | --- |
-| 画布 | `--color-canvas` `#f5f5f7`（中性浅灰，通道极差仅 2） |
-| 深一级 | `--color-ink` `#1d1d1f` —— 标题、激活态、链接、焦点环 |
-| 正文 | `--color-body` `#3d3d3d` —— 正文与条目标题 |
-| 次级 | `--color-muted` `#6e6e73` —— 标签、元信息、日期（对画布 4.66:1 ✓AA） |
-| 装饰 | `--color-faint` `#86868b` —— 仅用于非成句的装饰元素 |
-| 卡片 | `--color-card` `#ffffff` |
-| 描边 | `--line-30/40/80` = `rgba(0,0,0, .06/.09/.16)`，仅 1px |
-| 栅格 | 375 → 4 栏，768 → 8 栏，1024+ → 12 栏；`--page-max-width` 1040px |
-| 间距 | 8 / 16 / 24 / 40 / 56 / 80 / 120 / 160（`--spacing-*`） |
-| 字号 | 12 / 14 / 16 / 20 / 26 / 34 / 48；**字重仅 200 / 300 / 400** |
-| 字体 | Inter + Noto Sans SC，单一无衬线家族；**自托管**，不请求任何外部域名 |
-| 圆角 | 统一 2px（`--radius`），近乎直角 |
-| 动效 | 700ms `ease-in-out`（`--t` + `--ease`），hover 只改描边与明度，不位移不弹跳 |
-| 阴影 | 全站无阴影，靠 1px 描边与留白分区 |
+| 画布 | `--bg` `#0a0a0a` —— 纯黑 |
+| 主强调 | `--gold` `#c9a96a` —— 链接、激活态、焦点、按钮 |
+| 高光金 | `--gold-bright` `#e2c78c` —— 选手名、按钮 hover |
+| 标题 | `--ink` `#f4f1ea` |
+| 正文 | `--body` `#c7c2b8` |
+| 次级 | `--muted` `#938d82` —— 元信息、日期 |
+| 面板 | `--panel` `#111112` |
+| 描边 | `--line` / `--line-2` = `rgba(201,169,106,.16/.32)`，仅 1px |
+| 栅格 | 手机 4 栏、平板 8 栏、桌面 12 栏；`--max` 1200px |
+| 圆角 | 卡片 18px、小卡 12px、按钮/筛选 999px |
+| 字体 | Inter + Noto Sans SC；**字重仅 200 / 300 / 400**；**自托管** |
+| 动效 | 600ms 常规、900ms 入场；`prefers-reduced-motion` 下关闭 |
 
-**全站无彩色。** 层次只由明度、字重与留白承担 —— 状态变化靠「同色系变深」表达，不用色相切换。
-`tools/audit_design.py` 会断言所有文字色的 RGB 通道极差 ≤ 8，出现任何色相偏移即报错。
+首屏主视觉是 `assets/hero-bg.svg`（纯黑底 + 金色透视网格、靶环、标尺与噪点）。如需换成 AI 生成图，把图片放到 `assets/hero.png`，把 `.hero-art` 的背景从 `hero-bg.svg` 改成 `hero.png` 即可。
 
-### 与 design.md 的三处偏离（有意为之）
+### 物料与导出
 
-1. **h1 用 48px**，而 design.md 的 `--text-display` 是 34px。名字是本站唯一的主视觉焦点，34px 与统计数字的 20px 拉不开层级。移动端仍回落 34px。
-2. **弃用 design.md 的彩色（木色 / 苔绿 / 沙 / 灰蓝）**。这四个色对画布分别只有 2.7 / 4.2 / 2.0 / 2.5 : 1，除苔绿外都达不到 WCAG AA。改为纯中性灰阶后，全部文字都在 4.66:1 以上。
-3. **画布取 `#f5f5f7`**，描线用中性黑透明度而非 design.md 的暖调沙色。暖色线在冷灰底上会发浑；取值复刻了原设计的淡度（对比 1.14 / 1.22 / 1.45）。
+- 652 条记录来自 `data/records.csv`，页面读取由脚本生成的 `data/records.js`
+- 物料库右上角提供「下载 CSV」，方便离线整理或二次加工
+- 记录总数、年份跨度、社媒/直播构成由 `assets/site.js` 从 `PEL_DATA` 实时计算
 
 ### 触控热区
 
-筛选 chip 视觉高度只有 29px、条目链接 27px，直接点击偏小。用透明 `::before` 把热区撑到 **44×44**（WCAG 2.5.5 AAA），**视觉与布局零影响**：
-
-```css
-.chip::before {
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 100%; min-width: 44px; height: 44px;
-  transform: translate(-50%, -50%);
-}
-```
-
-两点需要注意：
-
-- 移动端 `.chips` 是 `overflow-x: auto` 的滚动容器，CSS 会把它算成 `overflow-y: auto`，热区的溢出**会被裁掉**。因此配了 `padding: 8px` + `margin: -8px`：盒子变大供热区伸展，占位与内容位置不变。
-- 热区不能互相抢点击。chip 间距 24px、热区左右各溢出 ≤8px；`filter-line` 行距 16px、热区上下各溢出 7.5px，均不会重叠。
-
-验证用 `python tools/check_hotareas.py` —— `getBoundingClientRect()` **不包含伪元素**，必须靠 `elementFromPoint` 逐像素向外探测才是真实热区。
+筛选 chip、视图切换、下载按钮、年份导航、源链接和主要按钮的最小高度均为 **44px**（主按钮 50px），满足 WCAG 2.5.5 AAA。验证用 `python tools/check_hotareas.py`。
 
 ### 字体自托管
 
@@ -125,7 +105,7 @@ python tools/check_hotareas.py      # chip / link-out 真实触控热区是否 >
 python tools/check_mobile.py        # 5 种真机视口打线上地址（需先部署）
 ```
 
-前三个依赖 `pip install playwright` + `python -m playwright install chromium`，产物截图在 `tools/_shots/`（已 gitignore）。
+这些脚本依赖 `pip install playwright`，并复用本机 Chrome（`channel="chrome"`），无需再下载 Chromium。产物截图在 `tools/_shots/`（已 gitignore）。
 
 ### 缓存与资源指纹
 

@@ -707,6 +707,11 @@
       if (rec.date.sortKey < group.first.sortKey) group.first = rec.date;
       if (rec.date.sortKey > group.last.sortKey) group.last = rec.date;
     });
+    groups.forEach(function (group) {
+      group.stages.sort(function (a, b) {
+        return a.date.sortKey - b.date.sortKey;
+      });
+    });
     groups.sort(function (a, b) { return b.last.sortKey - a.last.sortKey; });
     return groups;
   }

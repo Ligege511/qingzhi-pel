@@ -120,20 +120,33 @@ class BrowserFetcher:
         self.uid = uid
         self._pw = sync_playwright().start()
         persistent = PROFILE_DIR.exists() or login_wait > 0
+        context_args = {
+            "headless": headless,
+            "args": CHROME_ARGS,
+            "user_agent": UA,
+            "viewport": {"width": 390, "height": 844},
+            "locale": "zh-CN",
+            "is_mobile": True,
+            "has_touch": True,
+        }
         if persistent:
             self._browser = None
-            self._ctx = self._pw.chromium.launch_persistent_context(
-                str(PROFILE_DIR),
-                headless=headless,
-                args=CHROME_ARGS,
-                user_agent=UA,
-                viewport={"width": 390, "height": 844},
-                locale="zh-CN",
-                is_mobile=True,
-                has_touch=True,
-            )
+            try:
+                self._ctx = self._pw.chromium.launch_persistent_context(
+                    str(PROFILE_DIR), channel="chrome", **context_args
+                )
+            except Exception:
+                # 没装 Playwright 自带 Chromium 时，回退到默认浏览器
+                self._ctx = self._pw.chromium.launch_persistent_context(
+                    str(PROFILE_DIR), **context_args
+                )
         else:
-            self._browser = self._pw.chromium.launch(headless=headless, args=CHROME_ARGS)
+            try:
+                self._browser = self._pw.chromium.launch(
+                    headless=headless, channel="chrome", args=CHROME_ARGS
+                )
+            except Exception:
+                self._browser = self._pw.chromium.launch(headless=headless, args=CHROME_ARGS)
             self._ctx = self._browser.new_context(
                 user_agent=UA,
                 viewport={"width": 390, "height": 844},

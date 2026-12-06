@@ -400,7 +400,7 @@ def main() -> int:
     if args.limit:
         new_rows = new_rows[: args.limit]
 
-    print(f"\n2024-01-01 起作品 {len(rows)} 条，其中待新增 {len(new_rows)} 条（CSV 已有 {len(existing)} 条）")
+    print(f"\n{args.since} 起作品 {len(rows)} 条，其中待新增 {len(new_rows)} 条（CSV 已有 {len(existing)} 条）")
     for row in new_rows[:12]:
         print(f"  {row['date']} [{row['type']}] {row['title'][:42]}  {row['url']}")
     if len(new_rows) > 12:

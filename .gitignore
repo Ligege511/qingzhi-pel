@@ -34,5 +34,8 @@ tools/_shots/
 # 本地素材归档（不发布、不提交）
 _archive/
 
+# 小红书发布物料（本地生成，不随站点提交）
+_xhs/
+
 # 内网镜像的构建产物（由 tools/build_site.py 生成）
 _site/

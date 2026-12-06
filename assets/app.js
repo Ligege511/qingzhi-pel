@@ -119,7 +119,7 @@
     var updated = str(meta.updated) || (records[0] ? records[0].date.iso : "—");
 
     addFact("记录总数", records.length ? records.length + " 条" : "0 条");
-    addFact("赛事记录", matchCount ? matchCount + " 场" : "待补充");
+    if (matchCount) addFact("赛事记录", matchCount + " 场");
     addFact("覆盖年份", yearText);
     addFact("最近更新", updated);
 
@@ -331,7 +331,10 @@
       el.years.appendChild(btn);
     });
     // 只有一个年份时导航没有跳转价值，只是重复标题
-    el.years.hidden = years.length < 2;
+    var singleYear = years.length < 2;
+    var grid = el.years.closest ? el.years.closest(".content-grid") : null;
+    if (grid) grid.classList.toggle("single-year", singleYear);
+    el.years.hidden = singleYear;
   }
 
   function chip(label, onClick, value) {
@@ -372,7 +375,10 @@
 
   function wireTabs() {
     var resultsTab = el.viewSwitch.querySelector('[data-view="results"]');
-    if (!hasEvents && resultsTab) resultsTab.hidden = true;
+    if (!hasEvents) {
+      if (resultsTab) resultsTab.hidden = true;
+      el.viewSwitch.hidden = true;
+    }
 
     el.viewSwitch.addEventListener("click", function (e) {
       var btn = e.target.closest ? e.target.closest("[data-view]") : null;
@@ -446,7 +452,7 @@
     if (hash.indexOf("#?") !== 0) return;
     var params = new URLSearchParams(hash.slice(2));
 
-    if (params.get("view") === "results") state.view = "results";
+    if (params.get("view") === "results" && hasEvents) state.view = "results";
 
     var type = params.get("type");
     if (type && TYPE_ORDER.indexOf(type) !== -1) state.type = type;

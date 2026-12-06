@@ -58,8 +58,8 @@ window.PEL_DATA = {
     ]
   },
   "meta": {
-    "updated": "2026-12-06",
-    "total": 1741,
+    "updated": "2026-12-07",
+    "total": 1823,
     "firstDate": "2020-03-31",
     "lastDate": "2026-12-05"
   },
@@ -459,6 +459,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7710685019463390234",
+      "date": "2026-11-22",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL巅峰挑战赛总决赛",
+      "title": "DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7710685019463390234",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7710257210072323106",
+      "date": "2026-11-21",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL巅峰挑战赛总决赛",
+      "title": "DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7710257210072323106",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7710181928854375680",
       "date": "2026-11-20",
       "type": "社媒发布",
@@ -503,6 +535,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/Rsj4j5BEi",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7710072023909520426",
+      "date": "2026-11-20",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL巅峰挑战赛总决赛",
+      "title": "DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7710072023909520426",
       "links": [],
       "thumbnail": ""
     },
@@ -1407,6 +1455,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7702756460228891698",
+      "date": "2026-11-01",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL老乡杯决赛",
+      "title": "D3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7702756460228891698",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7702450153944355866",
+      "date": "2026-10-31",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL老乡杯决赛",
+      "title": "D2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7702450153944355866",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7702375363015519737",
       "date": "2026-10-30",
       "type": "社媒发布",
@@ -1451,6 +1531,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/Rp4VRikxQ",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7702273234490840107",
+      "date": "2026-10-30",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL老乡杯决赛",
+      "title": "D1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7702273234490840107",
       "links": [],
       "thumbnail": ""
     },
@@ -1609,6 +1705,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7700174643147215923",
+      "date": "2026-10-25",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL老乡杯积分赛",
+      "title": "DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7700174643147215923",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5357653094041242",
       "date": "2026-10-24",
       "type": "社媒发布",
@@ -1657,6 +1769,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7699823336755434511",
+      "date": "2026-10-24",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL老乡杯积分赛",
+      "title": "DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7699823336755434511",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xmqcv3v2vgib8u",
       "date": "2026-10-23",
       "type": "社媒发布",
@@ -1669,6 +1797,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xmqcv3v2vgib8u",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7699668375811068979",
+      "date": "2026-10-23",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "PEL老乡杯积分赛",
+      "title": "DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7699668375811068979",
       "links": [],
       "thumbnail": ""
     },
@@ -2307,6 +2451,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7679289794993984521",
+      "date": "2026-08-30",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "总决赛 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7679289794993984521",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5337755024361295",
       "date": "2026-08-30",
       "type": "社媒发布",
@@ -2319,6 +2479,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/RfQbciizt",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7678975414534247430",
+      "date": "2026-08-29",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "总决赛 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7678975414534247430",
       "links": [],
       "thumbnail": ""
     },
@@ -2436,6 +2612,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/RfuWyu2w1",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7678971368288883764",
+      "date": "2026-08-28",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "总决赛 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7678971368288883764",
       "links": [],
       "thumbnail": ""
     },
@@ -2823,45 +3015,35 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260816",
+      "id": "pel-7674390951515165738",
       "date": "2026-08-16",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 EWC 世俱杯",
-      "title": "总决赛 D3",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "总决赛 DAY3",
       "summary": "",
       "result": "",
       "eventRank": null,
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/vsdetail/7674390951515165738",
-      "links": [
-        {
-          "name": "B站",
-          "url": "https://www.bilibili.com/video/BV1YjbX6VExf/?spm_id_from=333.1387.search.video_card.click"
-        }
-      ],
+      "links": [],
       "thumbnail": ""
     },
     {
-      "id": "evt-20260815",
+      "id": "pel-7674064536118350875",
       "date": "2026-08-15",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 EWC 世俱杯",
-      "title": "总决赛 D2",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "总决赛 DAY2",
       "summary": "",
       "result": "",
       "eventRank": null,
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/vsdetail/7674064536118350875",
-      "links": [
-        {
-          "name": "B站",
-          "url": "https://www.bilibili.com/video/BV1Liby6tEfc/?spm_id_from=333.1387.search.video_card.click"
-        }
-      ],
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -2945,24 +3127,19 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260814",
+      "id": "pel-7673753177275503651",
       "date": "2026-08-14",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 EWC 世俱杯",
-      "title": "总决赛 D1",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "总决赛 DAY1",
       "summary": "",
       "result": "",
       "eventRank": null,
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/vsdetail/7673753177275503651",
-      "links": [
-        {
-          "name": "B站",
-          "url": "https://www.bilibili.com/video/BV1digK6MEQw/?spm_id_from=333.1387.search.video_card.click"
-        }
-      ],
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -3051,24 +3228,35 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260812",
+      "id": "pel-7673008053305857034",
       "date": "2026-08-12",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 EWC 世俱杯",
-      "title": "复活赛 D2",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "生存赛 DAY2",
       "summary": "",
       "result": "",
       "eventRank": null,
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/vsdetail/7673008053305857034",
-      "links": [
-        {
-          "name": "B站",
-          "url": "https://www.bilibili.com/video/BV1VLg56RE9T/?spm_id_from=333.1387.search.video_card.click"
-        }
-      ],
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7672611836478788671",
+      "date": "2026-08-11",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "生存赛 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7672611836478788671",
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -3141,45 +3329,35 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260809",
+      "id": "pel-7671639820247192622",
       "date": "2026-08-09",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 EWC 世俱杯",
-      "title": "小组赛 B组 D2",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "小组赛阶段 DAY4",
       "summary": "",
       "result": "",
       "eventRank": null,
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/vsdetail/7671639820247192622",
-      "links": [
-        {
-          "name": "B站",
-          "url": "https://www.bilibili.com/video/BV1jwum6SEuK/?spm_id_from=333.1387.search.video_card.click"
-        }
-      ],
+      "links": [],
       "thumbnail": ""
     },
     {
-      "id": "evt-20260808",
+      "id": "pel-7671507025163326505",
       "date": "2026-08-08",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 EWC 世俱杯",
-      "title": "小组赛 B组 D1",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "小组赛阶段 DAY3",
       "summary": "",
       "result": "",
       "eventRank": null,
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/vsdetail/7671507025163326505",
-      "links": [
-        {
-          "name": "B站",
-          "url": "https://www.bilibili.com/video/BV1scuG6YE67/?spm_id_from=333.1387.search.video_card.click"
-        }
-      ],
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -3300,6 +3478,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7671180136724616255",
+      "date": "2026-08-07",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "小组赛阶段 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7671180136724616255",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5329365493880429",
       "date": "2026-08-07",
       "type": "社媒发布",
@@ -3382,6 +3576,22 @@ window.PEL_DATA = {
           "url": "https://video.weibo.com/show?fid=1034%3A5328992056836128&launchid=10000360-page_H5"
         }
       ],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7670807707456230419",
+      "date": "2026-08-06",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026和平精英世俱杯",
+      "title": "小组赛阶段 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7670807707456230419",
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -3598,6 +3808,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7669073578696725558",
+      "date": "2026-08-02",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "季后赛 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7669073578696725558",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5327259125942265",
       "date": "2026-08-02",
       "type": "社媒发布",
@@ -3610,6 +3836,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/Rbr8koVQZ",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7668854400877827098",
+      "date": "2026-08-01",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "季后赛 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7668854400877827098",
       "links": [],
       "thumbnail": ""
     },
@@ -3699,6 +3941,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7668544315450250291",
+      "date": "2026-07-31",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "季后赛 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7668544315450250291",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5326812458779692",
       "date": "2026-07-31",
       "type": "社媒发布",
@@ -3727,6 +3985,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/Rb5c8tSgL",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7668131177639253001",
+      "date": "2026-07-30",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "季后赛 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7668131177639253001",
       "links": [],
       "thumbnail": ""
     },
@@ -3928,6 +4202,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7666463021556372523",
+      "date": "2026-07-26",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第七周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7666463021556372523",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7666279027360175140",
+      "date": "2026-07-25",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第七周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7666279027360175140",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5324207323876031",
       "date": "2026-07-24",
       "type": "社媒发布",
@@ -3944,6 +4250,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7665950850313180195",
+      "date": "2026-07-24",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第七周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7665950850313180195",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "xhs-6a61ef0d000000001b01e319",
       "date": "2026-07-23",
       "type": "社媒发布",
@@ -3956,6 +4278,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.xiaohongshu.com/explore/6a61ef0d000000001b01e319",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7665546410846426162",
+      "date": "2026-07-23",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第七周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7665546410846426162",
       "links": [],
       "thumbnail": ""
     },
@@ -4072,6 +4410,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7663878477347738659",
+      "date": "2026-07-19",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第六周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7663878477347738659",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xqs26amgck9gtu",
       "date": "2026-07-19",
       "type": "社媒发布",
@@ -4121,6 +4475,54 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xdie82qge2cidu",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7663500889069098030",
+      "date": "2026-07-18",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第六周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7663500889069098030",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7663329986123994163",
+      "date": "2026-07-17",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第六周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7663329986123994163",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7662951918826378278",
+      "date": "2026-07-16",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第六周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7662951918826378278",
       "links": [],
       "thumbnail": ""
     },
@@ -4210,6 +4612,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7661245755122504719",
+      "date": "2026-07-12",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第五周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7661245755122504719",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5319882455384901",
       "date": "2026-07-12",
       "type": "社媒发布",
@@ -4228,6 +4646,22 @@ window.PEL_DATA = {
           "url": "https://weibo.com/5261925371/R8d5h3l06"
         }
       ],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7661054767950582847",
+      "date": "2026-07-11",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第五周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7661054767950582847",
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -4300,6 +4734,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7660777158839292934",
+      "date": "2026-07-10",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第五周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7660777158839292934",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xxvvhenyr46ktq",
       "date": "2026-07-10",
       "type": "社媒发布",
@@ -4328,6 +4778,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3x9k58zc5byd6zc",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7660340139666854963",
+      "date": "2026-07-09",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第五周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7660340139666854963",
       "links": [],
       "thumbnail": ""
     },
@@ -4428,11 +4894,11 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260705",
+      "id": "pel-7658633781376652334",
       "date": "2026-07-05",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 澳门邀请赛",
+      "platform": "PEL 官方",
+      "event": "2026澳门邀请赛",
       "title": "总决赛 DAY3",
       "summary": "",
       "result": "",
@@ -4444,11 +4910,11 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260704",
+      "id": "pel-7658331089852847104",
       "date": "2026-07-04",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 澳门邀请赛",
+      "platform": "PEL 官方",
+      "event": "2026澳门邀请赛",
       "title": "总决赛 DAY2",
       "summary": "",
       "result": "",
@@ -4577,11 +5043,11 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260703",
+      "id": "pel-7658136189052441642",
       "date": "2026-07-03",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 澳门邀请赛",
+      "platform": "PEL 官方",
+      "event": "2026澳门邀请赛",
       "title": "总决赛 DAY1",
       "summary": "",
       "result": "",
@@ -4699,6 +5165,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7657477613799609363",
+      "date": "2026-07-01",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026澳门邀请赛",
+      "title": "小组赛 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7657477613799609363",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7657109816457048507",
       "date": "2026-06-30",
       "type": "社媒发布",
@@ -4768,11 +5250,11 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260630",
+      "id": "pel-7657091260297024547",
       "date": "2026-06-30",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 澳门邀请赛",
+      "platform": "PEL 官方",
+      "event": "2026澳门邀请赛",
       "title": "小组赛 DAY2",
       "summary": "",
       "result": "",
@@ -4784,11 +5266,11 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
-      "id": "evt-20260629",
+      "id": "pel-7656638298391221300",
       "date": "2026-06-29",
       "type": "赛事",
-      "platform": "抖音",
-      "event": "2026 澳门邀请赛",
+      "platform": "PEL 官方",
+      "event": "2026澳门邀请赛",
       "title": "小组赛 DAY1",
       "summary": "",
       "result": "",
@@ -4933,6 +5415,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7653438711442740262",
+      "date": "2026-06-21",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第四周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7653438711442740262",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7653283065476961321",
+      "date": "2026-06-20",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第四周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7653283065476961321",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5311536412754262",
       "date": "2026-06-19",
       "type": "社媒发布",
@@ -4945,6 +5459,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/R4Q77byvA",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7652915585235538950",
+      "date": "2026-06-19",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第四周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7652915585235538950",
       "links": [],
       "thumbnail": ""
     },
@@ -4977,6 +5507,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.douyin.com/video/7652656213042609593",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7652559848685032482",
+      "date": "2026-06-18",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第四周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7652559848685032482",
       "links": [],
       "thumbnail": ""
     },
@@ -5052,6 +5598,54 @@ window.PEL_DATA = {
           "url": "https://video.weibo.com/show?fid=1034%3A5310126018723845&launchid=10000360-page_H5"
         }
       ],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7650943906478330915",
+      "date": "2026-06-14",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第三周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7650943906478330915",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7650677314325845002",
+      "date": "2026-06-13",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第三周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7650677314325845002",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7650357840197424155",
+      "date": "2026-06-12",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第三周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7650357840197424155",
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -5156,6 +5750,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7649970513138897958",
+      "date": "2026-06-11",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第三周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7649970513138897958",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xubgvqkg7wqm32",
       "date": "2026-06-10",
       "type": "社媒发布",
@@ -5184,6 +5794,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xe44ejdu6uejq4",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7648244413979907124",
+      "date": "2026-06-07",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第二周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7648244413979907124",
       "links": [],
       "thumbnail": ""
     },
@@ -5273,6 +5899,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7647820905338803210",
+      "date": "2026-06-06",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第二周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7647820905338803210",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7647732091371115571",
+      "date": "2026-06-05",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第二周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7647732091371115571",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5306119691961491",
       "date": "2026-06-04",
       "type": "社媒发布",
@@ -5289,6 +5947,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7647353663749510178",
+      "date": "2026-06-04",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第二周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7647353663749510178",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5305029775069962",
       "date": "2026-06-01",
       "type": "社媒发布",
@@ -5301,6 +5975,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/R26QxlgVA",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7645711970171671579",
+      "date": "2026-05-31",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第一周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7645711970171671579",
       "links": [],
       "thumbnail": ""
     },
@@ -5374,6 +6064,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7645520008345195562",
+      "date": "2026-05-30",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第一周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7645520008345195562",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7645561689497374184",
       "date": "2026-05-30",
       "type": "社媒发布",
@@ -5390,6 +6096,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7645135448289317898",
+      "date": "2026-05-29",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第一周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7645135448289317898",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xrifr6ayyfgfsq",
       "date": "2026-05-28",
       "type": "社媒发布",
@@ -5402,6 +6124,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xrifr6ayyfgfsq",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7644849291915662382",
+      "date": "2026-05-28",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL夏季赛",
+      "title": "常规赛第一周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7644849291915662382",
       "links": [],
       "thumbnail": ""
     },
@@ -6044,6 +6782,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7632670636443259942",
+      "date": "2026-04-26",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "总决赛 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7632670636443259942",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7632521775644988456",
+      "date": "2026-04-25",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "总决赛 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7632521775644988456",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5291635119231259",
       "date": "2026-04-25",
       "type": "社媒发布",
@@ -6120,6 +6890,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xznhisbgh6u53c",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7632204731424396323",
+      "date": "2026-04-24",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "总决赛 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7632204731424396323",
       "links": [],
       "thumbnail": ""
     },
@@ -6427,6 +7213,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7627656575976707078",
+      "date": "2026-04-12",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "季后赛 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7627656575976707078",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7627301612066935848",
+      "date": "2026-04-11",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "季后赛 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7627301612066935848",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xtezef9pbqb55k",
       "date": "2026-04-11",
       "type": "社媒发布",
@@ -6439,6 +7257,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xtezef9pbqb55k",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7626977173178422318",
+      "date": "2026-04-10",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "季后赛 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7626977173178422318",
       "links": [],
       "thumbnail": ""
     },
@@ -6528,6 +7362,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7626612944956232747",
+      "date": "2026-04-09",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "季后赛 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7626612944956232747",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "xhs-69d62e6f000000001a035f68",
       "date": "2026-04-08",
       "type": "社媒发布",
@@ -6608,6 +7458,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7624850302294397994",
+      "date": "2026-04-05",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第七周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7624850302294397994",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5284469457035690",
       "date": "2026-04-05",
       "type": "社媒发布",
@@ -6661,6 +7527,54 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7624480582768235558",
+      "date": "2026-04-04",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第七周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7624480582768235558",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7624374357858554926",
+      "date": "2026-04-03",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第七周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7624374357858554926",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7624033976939713551",
+      "date": "2026-04-02",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第七周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7624033976939713551",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5282909629972741",
       "date": "2026-04-01",
       "type": "社媒发布",
@@ -6673,6 +7587,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/QyMRcFQmF",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7622230776478045222",
+      "date": "2026-03-29",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第六周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7622230776478045222",
       "links": [],
       "thumbnail": ""
     },
@@ -6709,6 +7639,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7622070257758590003",
+      "date": "2026-03-28",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第六周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7622070257758590003",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "xhs-69c626c4000000001b023670",
       "date": "2026-03-27",
       "type": "社媒发布",
@@ -6721,6 +7667,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.xiaohongshu.com/explore/69c626c4000000001b023670",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7621795635305894948",
+      "date": "2026-03-27",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第六周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7621795635305894948",
       "links": [],
       "thumbnail": ""
     },
@@ -6769,6 +7731,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.xiaohongshu.com/explore/69c3bde40000000022028105",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7621389291121710130",
+      "date": "2026-03-26",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第六周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7621389291121710130",
       "links": [],
       "thumbnail": ""
     },
@@ -6831,6 +7809,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7619661393348564020",
+      "date": "2026-03-22",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第五周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7619661393348564020",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3x86h7tdh6xj7cs",
       "date": "2026-03-22",
       "type": "社媒发布",
@@ -6859,6 +7853,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/Qxjt2CkSM",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7619495955221697576",
+      "date": "2026-03-21",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第五周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7619495955221697576",
       "links": [],
       "thumbnail": ""
     },
@@ -6900,6 +7910,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7619157570506675234",
+      "date": "2026-03-20",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第五周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7619157570506675234",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7618820353699124278",
+      "date": "2026-03-19",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第五周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7618820353699124278",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "dy-7618538675257070203",
       "date": "2026-03-18",
       "type": "社媒发布",
@@ -6928,6 +7970,38 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/QwvStw7jV",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7617410940398425131",
+      "date": "2026-03-15",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第四周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7617410940398425131",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7616897856045306886",
+      "date": "2026-03-14",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第四周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7616897856045306886",
       "links": [],
       "thumbnail": ""
     },
@@ -6969,6 +8043,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7616569083282936875",
+      "date": "2026-03-13",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第四周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7616569083282936875",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5275584403344921",
       "date": "2026-03-12",
       "type": "社媒发布",
@@ -6981,6 +8071,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://weibo.com/7476539366/QvIike2al",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7616199171774829577",
+      "date": "2026-03-12",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第四周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7616199171774829577",
       "links": [],
       "thumbnail": ""
     },
@@ -7054,6 +8160,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7614406614426227722",
+      "date": "2026-03-08",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第三周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7614406614426227722",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xvwe4x9dm732u9",
       "date": "2026-03-08",
       "type": "社媒发布",
@@ -7070,6 +8192,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7614275329368478771",
+      "date": "2026-03-07",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第三周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7614275329368478771",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7614026928638989366",
+      "date": "2026-03-06",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第三周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7614026928638989366",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xzr8k8fbntqtzk",
       "date": "2026-03-06",
       "type": "社媒发布",
@@ -7082,6 +8236,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xzr8k8fbntqtzk",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7613596610219922475",
+      "date": "2026-03-05",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第三周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7613596610219922475",
       "links": [],
       "thumbnail": ""
     },
@@ -7474,6 +8644,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7606148755008001076",
+      "date": "2026-02-13",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第二周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7606148755008001076",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "wb-5265986796128336",
       "date": "2026-02-13",
       "type": "社媒发布",
@@ -7492,6 +8678,22 @@ window.PEL_DATA = {
           "url": "https://video.weibo.com/show?fid=1034%3A5265986258141228&launchid=10000360-page_H5"
         }
       ],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7605794187812066319",
+      "date": "2026-02-12",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第二周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7605794187812066319",
+      "links": [],
       "thumbnail": ""
     },
     {
@@ -7523,6 +8725,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3xa362nr96b2rvu",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7605425187638563850",
+      "date": "2026-02-11",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第二周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7605425187638563850",
       "links": [],
       "thumbnail": ""
     },
@@ -7649,6 +8867,22 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7604306376832046121",
+      "date": "2026-02-08",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第一周 DAY4",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7604306376832046121",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3xja7bcpqkzp5v6",
       "date": "2026-02-08",
       "type": "社媒发布",
@@ -7681,6 +8915,38 @@ window.PEL_DATA = {
       "thumbnail": ""
     },
     {
+      "id": "pel-7603964245474268201",
+      "date": "2026-02-07",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第一周 DAY3",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7603964245474268201",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7603623457494995968",
+      "date": "2026-02-06",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第一周 DAY2",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7603623457494995968",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
       "id": "ks-3x9dcv8ryqjp3yi",
       "date": "2026-02-06",
       "type": "社媒发布",
@@ -7693,6 +8959,22 @@ window.PEL_DATA = {
       "tags": [],
       "importance": 1,
       "url": "https://www.kuaishou.com/short-video/3x9dcv8ryqjp3yi",
+      "links": [],
+      "thumbnail": ""
+    },
+    {
+      "id": "pel-7603189853027652654",
+      "date": "2026-02-05",
+      "type": "赛事",
+      "platform": "PEL 官方",
+      "event": "2026PEL春季赛",
+      "title": "常规赛第一周 DAY1",
+      "summary": "",
+      "result": "",
+      "eventRank": null,
+      "tags": [],
+      "importance": 1,
+      "url": "https://www.douyin.com/vsdetail/7603189853027652654",
       "links": [],
       "thumbnail": ""
     },
